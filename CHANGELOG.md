@@ -26,6 +26,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Allure moved to 3.33.0. The previous hold at 3.20.1 existed because
   `@allurereport/web-commons` pinned a vulnerable `dompurify`; upstream has relaxed it.
 - `engines.node` corrected to `>=26`, matching `.nvmrc` and the workflows.
+- `@flakemetry/playwright-reporter` moved to 0.3.0. Each Playwright project is now
+  recorded as the test's variant, so a test that fails only on WebKit reads as a WebKit
+  failure in Flakemetry instead of as a flake on every browser.
 
 ### Removed
 

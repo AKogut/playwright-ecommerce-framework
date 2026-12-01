@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `cross-spawn` moved to 7.1.2 for GHSA-ghv9-86vm-4v8m, a critical command injection on
+  Windows that failed the `npm audit` gate on every pull request.
 - Dependency overrides pin `minimatch` to ^11.0.9 and `glob` to ^14.0.6, clearing
   fourteen moderate advisories that Dependabot could not fix because the packages are
   transitive and constrained by their parents.

@@ -59,6 +59,12 @@ export class ProductsPage extends BasePage {
     return prices.map((price) => Number.parseFloat(price.replace('$', '')));
   }
 
+  async getItemPrice(productName: string): Promise<number> {
+    const item = this.inventoryItems.filter({ hasText: productName });
+    const price = await this.getText(item.locator(productsSelectors.itemPrices));
+    return Number.parseFloat(price.replace('$', ''));
+  }
+
   async getImageSources(): Promise<string[]> {
     const images = await this.itemImages.all();
     return Promise.all(images.map(async (image) => (await image.getAttribute('src')) ?? ''));
@@ -84,6 +90,10 @@ export class ProductsPage extends BasePage {
 
   async removeProductFromCart(productName: string): Promise<void> {
     await this.click(this.removeFromCartButton(productName));
+  }
+
+  async openProductDetails(productName: string): Promise<void> {
+    await this.click(this.itemNames.filter({ hasText: productName }));
   }
 
   async openCart(): Promise<void> {

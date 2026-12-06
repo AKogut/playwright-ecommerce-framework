@@ -15,7 +15,7 @@ This document is the authoritative quality plan for the framework: what we prote
 | **Automation style** | Layered Page Objects + typed fixtures; specs stay scenario-focused             |
 | **Feedback model**   | Tiered suites (`@critical` → `@smoke` → `@regression`) with parallel CI jobs   |
 | **Evidence model**   | Multi-reporter output (HTML, JUnit, JSON, Allure) + failure-only media         |
-| **Current scale**    | **47** automated scenarios across UI E2E, accessibility, and network isolation |
+| **Current scale**    | **50** automated scenarios across UI E2E, accessibility, and network isolation |
 
 The framework treats SauceDemo as a **production-shaped** target: real browser automation, cross-browser matrices, health-checked environments, and published trend reports—not a demo script collection.
 
@@ -60,7 +60,7 @@ mindmap
 | Area              | Coverage                                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------- |
 | **Identity**      | Login, logout, persona variants (`standard`, `locked`, `problem`, `performance`)                  |
-| **Catalog**       | Product list visibility, add/remove, multi-item cart                                              |
+| **Catalog**       | Product list visibility, product detail page, add/remove, multi-item cart                         |
 | **Commerce**      | Checkout happy path, field validation, total/tax assertion                                        |
 | **Network layer** | Route mock, custom handler, HAR replay, route lifecycle                                           |
 | **Accessibility** | WCAG scans of the login page and the five shopping-flow pages for serious and critical violations |
@@ -86,8 +86,8 @@ Selector and journey details: [UI audit for SauceDemo](ui-audit-saucedemo.md).
 flowchart TB
     subgraph L1["Layer 1 — UI E2E (majority)"]
         direction LR
-        SM["@smoke · 7 scenarios + 18 persona checks + 5 a11y checks"]
-        RG["@regression · 12 scenarios + 18 persona checks + 5 a11y checks"]
+        SM["@smoke · 7 scenarios + 18 persona checks + 5 a11y checks + 3 product detail checks"]
+        RG["@regression · 12 scenarios + 18 persona checks + 5 a11y checks + 3 product detail checks"]
     end
     subgraph L2["Layer 2 — Network contracts"]
         API["tests/api · 5 scenarios"]
@@ -150,6 +150,7 @@ Full traceability from business capability → spec file → suite tag.
 | Logout                      | `tests/smoke/logout.spec.ts`                          | `@smoke`                            |
 | Alternate personas sanity   | `tests/smoke/login-alternate-personas-sanity.spec.ts` | `@smoke`                            |
 | Persona defects             | `tests/smoke/persona-defects.spec.ts`                 | `@smoke @regression`                |
+| Product details             | `tests/smoke/product-details.spec.ts`                 | `@smoke @regression`                |
 | Login accessibility smoke   | `tests/smoke/login-accessibility.spec.ts`             | `@smoke @accessibility`             |
 | Shopping-flow accessibility | `tests/smoke/shopping-flow-accessibility.spec.ts`     | `@smoke @regression @accessibility` |
 

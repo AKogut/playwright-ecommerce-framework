@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Persona defect checks: `tests/smoke/persona-defects.spec.ts` runs nine assertions as the
+  standard user and as the problem user, and `src/data/known-defects.ts` lists the
+  defects the application is known to have. A listed defect is an expected failure with
+  its reason, shown under "Known defects reproduced" in the run summary and counted as
+  passed; one that disappears turns the run red.
 - `npm audit` gate in Code Quality: high and critical advisories fail the build, and
   findings below that threshold are written to the job summary.
 - Auto-merge for Dependabot pull requests whose update type is not a major. Branch

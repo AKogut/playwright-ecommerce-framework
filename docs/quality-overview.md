@@ -34,11 +34,11 @@ flowchart TB
     subgraph gates["CI gates (every PR)"]
         ST["Static: typecheck · ESLint · Prettier"]
         CR["@critical — 2 scenarios · Chromium"]
-        SM["@smoke — 7 scenarios · 3 browsers"]
+        SM["@smoke — 7 scenarios + 18 persona checks · 3 browsers"]
         API["API/network — 5 scenarios · 3 browsers"]
     end
     subgraph nightly["Nightly signal"]
-        RG["@regression — 12 UI scenarios · 3 browsers"]
+        RG["@regression — 12 UI scenarios + 18 persona checks · 3 browsers"]
     end
     ST --> CR
     ST --> SM

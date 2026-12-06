@@ -3,12 +3,19 @@ import { BasePage } from '@po/base.page';
 import { productsSelectors } from '@selectors/products.selectors';
 import { toProductSlug } from '@utils/product-name.util';
 
+export type SortOption = 'az' | 'za' | 'lohi' | 'hilo';
+
 export class ProductsPage extends BasePage {
   readonly root: Locator;
   readonly title: Locator;
   readonly inventoryList: Locator;
   readonly inventoryItems: Locator;
   readonly cartLink: Locator;
+  readonly cartBadge: Locator;
+  readonly sortSelect: Locator;
+  readonly itemNames: Locator;
+  readonly itemPrices: Locator;
+  readonly itemImages: Locator;
   readonly menuButton: Locator;
   readonly logoutLink: Locator;
 
@@ -19,6 +26,11 @@ export class ProductsPage extends BasePage {
     this.inventoryList = page.locator(productsSelectors.inventoryList);
     this.inventoryItems = page.locator(productsSelectors.inventoryItems);
     this.cartLink = page.locator(productsSelectors.cartLink);
+    this.cartBadge = page.locator(productsSelectors.cartBadge);
+    this.sortSelect = page.locator(productsSelectors.sortSelect);
+    this.itemNames = page.locator(productsSelectors.itemNames);
+    this.itemPrices = page.locator(productsSelectors.itemPrices);
+    this.itemImages = page.locator(productsSelectors.itemImages);
     this.menuButton = page.locator(productsSelectors.menuButton);
     this.logoutLink = page.locator(productsSelectors.logoutLink);
   }
@@ -31,6 +43,25 @@ export class ProductsPage extends BasePage {
 
   async getProductItemsCount(): Promise<number> {
     return this.inventoryItems.count();
+  }
+
+  async sortBy(option: SortOption): Promise<void> {
+    await this.sortSelect.selectOption(option);
+  }
+
+  async getItemNames(): Promise<string[]> {
+    const names = await this.itemNames.allInnerTexts();
+    return names.map((name) => name.trim());
+  }
+
+  async getItemPrices(): Promise<number[]> {
+    const prices = await this.itemPrices.allInnerTexts();
+    return prices.map((price) => Number.parseFloat(price.replace('$', '')));
+  }
+
+  async getImageSources(): Promise<string[]> {
+    const images = await this.itemImages.all();
+    return Promise.all(images.map(async (image) => (await image.getAttribute('src')) ?? ''));
   }
 
   private addToCartButton(productName: string): Locator {

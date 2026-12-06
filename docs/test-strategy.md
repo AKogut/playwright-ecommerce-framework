@@ -15,7 +15,7 @@ This document is the authoritative quality plan for the framework: what we prote
 | **Automation style** | Layered Page Objects + typed fixtures; specs stay scenario-focused             |
 | **Feedback model**   | Tiered suites (`@critical` → `@smoke` → `@regression`) with parallel CI jobs   |
 | **Evidence model**   | Multi-reporter output (HTML, JUnit, JSON, Allure) + failure-only media         |
-| **Current scale**    | **24** automated scenarios across UI E2E, accessibility, and network isolation |
+| **Current scale**    | **42** automated scenarios across UI E2E, accessibility, and network isolation |
 
 The framework treats SauceDemo as a **production-shaped** target: real browser automation, cross-browser matrices, health-checked environments, and published trend reports—not a demo script collection.
 
@@ -154,7 +154,7 @@ Full traceability from business capability → spec file → suite tag.
 
 #### Persona defects
 
-`tests/smoke/persona-defects.spec.ts` runs nine checks as the `standard` user and the same nine as the `problem` user: every product has its own image, sorting reorders the list, each of the six products can be added and removed, and checkout keeps the first and last name. `src/data/known-defects.ts` lists, per persona and check, the defects the application is known to have, each with a reason. A listed check is marked `test.fail()` with that reason, so:
+`tests/smoke/persona-defects.spec.ts` runs nine checks as the `standard` user and the same nine as the `problem` user: every product has its own image, sorting reorders the list, each of the six products can be added and removed, and checkout keeps the first and last name. `src/data/known-defects.ts` lists, per persona and check, the defects the application is known to have, each with a reason. A listed check is marked `test.fail()` with that reason just before the step the registry names, and every step before it still has to pass, so:
 
 - a defect that reproduces is an expected failure, and the run stays green;
 - a defect that disappears is an unexpected pass, and the run goes red until its line is removed from the registry;

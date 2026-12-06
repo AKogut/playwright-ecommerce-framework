@@ -1,7 +1,12 @@
 import type { ProductKey } from '@data/products';
 import type { UserKey } from '@data/users';
 
-export type DefectCheck = 'unique-images' | 'sorting' | 'last-name' | `add-remove:${ProductKey}`;
+export type DefectCheck =
+  | 'unique-images'
+  | 'sorting'
+  | 'last-name'
+  | `add:${ProductKey}`
+  | `remove:${ProductKey}`;
 
 type DefectRegistry = Partial<Record<UserKey, Partial<Record<DefectCheck, string>>>>;
 
@@ -13,12 +18,12 @@ export const KNOWN_DEFECTS: DefectRegistry = {
     'unique-images': 'every product shows the same image',
     sorting: 'sorting leaves the order unchanged',
     'last-name': 'the last-name field does not keep what is typed',
-    'add-remove:backpack': REMOVE_DOES_NOTHING,
-    'add-remove:bikeLight': REMOVE_DOES_NOTHING,
-    'add-remove:onesie': REMOVE_DOES_NOTHING,
-    'add-remove:boltShirt': ADD_DOES_NOTHING,
-    'add-remove:fleeceJacket': ADD_DOES_NOTHING,
-    'add-remove:redShirt': ADD_DOES_NOTHING,
+    'remove:backpack': REMOVE_DOES_NOTHING,
+    'remove:bikeLight': REMOVE_DOES_NOTHING,
+    'remove:onesie': REMOVE_DOES_NOTHING,
+    'add:boltShirt': ADD_DOES_NOTHING,
+    'add:fleeceJacket': ADD_DOES_NOTHING,
+    'add:redShirt': ADD_DOES_NOTHING,
   },
 };
 

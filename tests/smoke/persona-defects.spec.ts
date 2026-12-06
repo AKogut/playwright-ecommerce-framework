@@ -14,24 +14,24 @@ for (const persona of PERSONAS) {
     test(`${persona} persona: every product has its own image @smoke @regression`, async ({
       productsPage,
     }) => {
-      const reason = knownDefect(persona, 'unique-images');
-      test.fail(reason !== undefined, reason);
-
       const sources = await productsPage.getImageSources();
       expect(sources).toHaveLength(PRODUCT_KEYS.length);
+
+      const reason = knownDefect(persona, 'unique-images');
+      test.fail(reason !== undefined, reason);
       expect(new Set(sources).size).toBe(sources.length);
     });
 
     test(`${persona} persona: sorting reorders the products @smoke @regression`, async ({
       productsPage,
     }) => {
-      const reason = knownDefect(persona, 'sorting');
-      test.fail(reason !== undefined, reason);
-
       const names = await productsPage.getItemNames();
       const prices = await productsPage.getItemPrices();
       expect(names).toHaveLength(PRODUCT_KEYS.length);
+      expect(prices).toHaveLength(PRODUCT_KEYS.length);
 
+      const reason = knownDefect(persona, 'sorting');
+      test.fail(reason !== undefined, reason);
       await productsPage.sortBy('za');
       await expect.poll(() => productsPage.getItemNames()).toEqual([...names].sort().reverse());
 
@@ -44,11 +44,13 @@ for (const persona of PERSONAS) {
       test(`${persona} persona: add and remove ${PRODUCTS[key]} @smoke @regression`, async ({
         productsPage,
       }) => {
-        const reason = knownDefect(persona, `add-remove:${key}`);
-        test.fail(reason !== undefined, reason);
-
+        const addDefect = knownDefect(persona, `add:${key}`);
+        test.fail(addDefect !== undefined, addDefect);
         await productsPage.addProductToCart(PRODUCTS[key]);
         await expect(productsPage.cartBadge).toHaveText('1');
+
+        const removeDefect = knownDefect(persona, `remove:${key}`);
+        test.fail(removeDefect !== undefined, removeDefect);
         await productsPage.removeProductFromCart(PRODUCTS[key]);
         await expect(productsPage.cartBadge).toHaveCount(0);
       });
@@ -60,12 +62,12 @@ for (const persona of PERSONAS) {
       checkoutPage,
       validCheckoutData,
     }) => {
-      const reason = knownDefect(persona, 'last-name');
-      test.fail(reason !== undefined, reason);
-
       await productsPage.openCart();
       await cartPage.proceedToCheckout();
       await checkoutPage.waitUntilStepOneLoaded();
+
+      const reason = knownDefect(persona, 'last-name');
+      test.fail(reason !== undefined, reason);
       await checkoutPage.fillInformation(validCheckoutData);
       await expect(checkoutPage.firstNameInput).toHaveValue(validCheckoutData.firstName);
       await expect(checkoutPage.lastNameInput).toHaveValue(validCheckoutData.lastName);

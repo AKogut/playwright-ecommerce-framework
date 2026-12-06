@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- A known defect is expected only at the step the registry names: the test is marked just
+  before that step, so a failure earlier in the same test turns the run red. The registry
+  names the broken half of add and remove (`add:<product>` or `remove:<product>`).
+
 ### Added
 
 - Persona defect checks: `tests/smoke/persona-defects.spec.ts` runs nine assertions as the

@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Product detail checks: `tests/smoke/product-details.spec.ts` opens the detail page of a
+  product as the standard user and checks that its name and price match the list, that
+  the product can be added and removed there, and that going back to the list keeps the
+  cart. The page object `src/page-objects/product-details.page.ts` and the selectors in
+  `src/selectors/product-details.selectors.ts` are new, and the fixture
+  `productDetailsPage` exposes them.
 - Shopping-flow accessibility checks: `tests/smoke/shopping-flow-accessibility.spec.ts`
   scans the inventory, cart, checkout information, checkout overview and confirmation
   pages with axe for serious and critical WCAG violations, through the helper

@@ -51,12 +51,14 @@ Reference for where framework responsibilities live and where new code should be
 |   |   |-- cart.page.ts
 |   |   |-- checkout.page.ts
 |   |   |-- login.page.ts
+|   |   |-- product-details.page.ts
 |   |   `-- products.page.ts
 |   |-- selectors/
 |   |   |-- cart.selectors.ts
 |   |   |-- checkout.selectors.ts
 |   |   |-- index.ts
 |   |   |-- login.selectors.ts
+|   |   |-- product-details.selectors.ts
 |   |   `-- products.selectors.ts
 |   `-- utils/
 |       |-- accessibility.ts
@@ -88,6 +90,7 @@ Reference for where framework responsibilities live and where new code should be
 |       |-- login-valid.spec.ts
 |       |-- logout.spec.ts
 |       |-- persona-defects.spec.ts
+|       |-- product-details.spec.ts
 |       |-- products-list-visible.spec.ts
 |       `-- shopping-flow-accessibility.spec.ts
 |-- .env.example

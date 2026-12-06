@@ -33,11 +33,12 @@ Production-style Playwright + TypeScript E2E framework for [SauceDemo](https://w
 | Smoke (`@smoke`)                       |         7 |
 | Persona defects (`@smoke`)             |        18 |
 | Shopping-flow accessibility (`@smoke`) |         5 |
+| Product details (`@smoke`)             |         3 |
 | Regression UI (`tests/regression`)     |        12 |
 | API (`tests/api`)                      |         5 |
-| **Total**                              |    **47** |
+| **Total**                              |    **50** |
 
-The nightly `@regression` run covers the 12 UI scenarios, the 18 persona defect checks, the 5 shopping-flow accessibility checks and the 5 API specs (40 tests per browser).
+The nightly `@regression` run covers the 12 UI scenarios, the 18 persona defect checks, the 5 shopping-flow accessibility checks, the 3 product detail checks and the 5 API specs (43 tests per browser).
 
 The persona defect checks run the same nine assertions as the standard user and as the problem user. A defect listed in `src/data/known-defects.ts` is an expected failure with its reason, so a defect that disappears, or a new one, turns the run red.
 
@@ -58,11 +59,11 @@ flowchart TB
     subgraph pr["Every pull request"]
         ST[Static gates]
         CR["@critical · 2 · Chromium"]
-        SM["@smoke · 7 + 18 persona checks + 5 a11y checks · 3 browsers"]
+        SM["@smoke · 7 + 18 persona checks + 5 a11y checks + 3 product detail checks · 3 browsers"]
         API["API · 5 · 3 browsers"]
     end
     subgraph night["Nightly"]
-        RG["@regression · 12 UI + 18 persona checks + 5 a11y checks + 5 API · 3 browsers"]
+        RG["@regression · 12 UI + 18 persona checks + 5 a11y checks + 3 product detail checks + 5 API · 3 browsers"]
     end
     ST --> CR & SM & API
     SM -.-> RG

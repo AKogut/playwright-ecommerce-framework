@@ -28,7 +28,7 @@ flowchart TD
 1. `playwright.config.ts` defines suite-to-project mapping and reporter stack.
 2. `global-setup.ts` validates `baseURL`, performs health-check retries, writes run metadata.
 3. Test files import from `@fx/ui`, getting merged fixtures:
-   - page objects (`loginPage`, `productsPage`, `cartPage`, `checkoutPage`)
+   - page objects (`loginPage`, `productsPage`, `productDetailsPage`, `cartPage`, `checkoutPage`)
    - test data (`users`, `products`, checkout payloads)
    - network facade (`mockJson`, `mock`, `replayHar`, `clearRoutes`)
    - auth facade (`loginAs`, `loginAsStandardUser`)

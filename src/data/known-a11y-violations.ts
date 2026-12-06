@@ -1,9 +1,6 @@
-export type A11yPage =
-  | 'inventory'
-  | 'cart'
-  | 'checkout-information'
-  | 'checkout-overview'
-  | 'checkout-complete';
+type CheckoutStep = 'checkout-information' | 'checkout-overview' | 'checkout-complete';
+
+export type A11yPage = 'inventory' | 'cart' | CheckoutStep;
 
 type BrowserName = 'chromium' | 'firefox' | 'webkit';
 

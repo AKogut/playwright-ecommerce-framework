@@ -1,12 +1,9 @@
 import type { ProductKey } from '@data/products';
 import type { UserKey } from '@data/users';
 
-export type DefectCheck =
-  | 'unique-images'
-  | 'sorting'
-  | 'last-name'
-  | `add:${ProductKey}`
-  | `remove:${ProductKey}`;
+type CartStep = 'add' | 'remove';
+
+export type DefectCheck = 'unique-images' | 'sorting' | 'last-name' | `${CartStep}:${ProductKey}`;
 
 type DefectRegistry = Partial<Record<UserKey, Partial<Record<DefectCheck, string>>>>;
 

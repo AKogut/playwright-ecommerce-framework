@@ -34,6 +34,7 @@ Reference for where framework responsibilities live and where new code should be
 |   |   `-- run-environment-metadata.ts
 |   |-- data/
 |   |   |-- checkout.data.ts
+|   |   |-- known-a11y-violations.ts
 |   |   |-- known-defects.ts
 |   |   |-- products.ts
 |   |   `-- users.ts
@@ -58,6 +59,7 @@ Reference for where framework responsibilities live and where new code should be
 |   |   |-- login.selectors.ts
 |   |   `-- products.selectors.ts
 |   `-- utils/
+|       |-- accessibility.ts
 |       |-- error-handler.ts
 |       |-- logger.ts
 |       `-- product-name.util.ts
@@ -86,7 +88,8 @@ Reference for where framework responsibilities live and where new code should be
 |       |-- login-valid.spec.ts
 |       |-- logout.spec.ts
 |       |-- persona-defects.spec.ts
-|       `-- products-list-visible.spec.ts
+|       |-- products-list-visible.spec.ts
+|       `-- shopping-flow-accessibility.spec.ts
 |-- .env.example
 |-- .nvmrc
 |-- CONTRIBUTING.md

@@ -9,6 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Shopping-flow accessibility checks: `tests/smoke/shopping-flow-accessibility.spec.ts`
+  scans the inventory, cart, checkout information, checkout overview and confirmation
+  pages with axe for serious and critical WCAG violations, through the helper
+  `src/utils/accessibility.ts` that the login scan now uses too. A violation the
+  application is known to have is listed in `src/data/known-a11y-violations.ts` and is
+  an expected failure with its reason; one that is not listed, or one that disappears,
+  turns the run red. `npm run test:accessibility` runs every `@accessibility` check.
 - Persona defect checks: `tests/smoke/persona-defects.spec.ts` runs nine assertions as the
   standard user and as the problem user, and `src/data/known-defects.ts` lists the
   defects the application is known to have. A listed defect is an expected failure with

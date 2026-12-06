@@ -15,7 +15,7 @@ This document is the authoritative quality plan for the framework: what we prote
 | **Automation style** | Layered Page Objects + typed fixtures; specs stay scenario-focused             |
 | **Feedback model**   | Tiered suites (`@critical` → `@smoke` → `@regression`) with parallel CI jobs   |
 | **Evidence model**   | Multi-reporter output (HTML, JUnit, JSON, Allure) + failure-only media         |
-| **Current scale**    | **42** automated scenarios across UI E2E, accessibility, and network isolation |
+| **Current scale**    | **47** automated scenarios across UI E2E, accessibility, and network isolation |
 
 The framework treats SauceDemo as a **production-shaped** target: real browser automation, cross-browser matrices, health-checked environments, and published trend reports—not a demo script collection.
 
@@ -57,24 +57,24 @@ mindmap
 
 ### In scope
 
-| Area              | Coverage                                                                         |
-| ----------------- | -------------------------------------------------------------------------------- |
-| **Identity**      | Login, logout, persona variants (`standard`, `locked`, `problem`, `performance`) |
-| **Catalog**       | Product list visibility, add/remove, multi-item cart                             |
-| **Commerce**      | Checkout happy path, field validation, total/tax assertion                       |
-| **Network layer** | Route mock, custom handler, HAR replay, route lifecycle                          |
-| **Accessibility** | Login-page WCAG smoke scan for serious and critical violations                   |
-| **Platforms**     | Desktop Chromium, Firefox, WebKit (1366×768)                                     |
+| Area              | Coverage                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| **Identity**      | Login, logout, persona variants (`standard`, `locked`, `problem`, `performance`)                  |
+| **Catalog**       | Product list visibility, add/remove, multi-item cart                                              |
+| **Commerce**      | Checkout happy path, field validation, total/tax assertion                                        |
+| **Network layer** | Route mock, custom handler, HAR replay, route lifecycle                                           |
+| **Accessibility** | WCAG scans of the login page and the five shopping-flow pages for serious and critical violations |
+| **Platforms**     | Desktop Chromium, Firefox, WebKit (1366×768)                                                      |
 
 ### Explicitly out of scope
 
-| Area                           | Rationale                                                                                                             |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Real payments / backends       | AUT is a demo storefront                                                                                              |
-| Full visual regression service | Cost vs value for training repo; one opt-in login baseline is kept local                                              |
-| Mobile native                  | Web-only mandate                                                                                                      |
-| Comprehensive a11y audits      | Smoke automation covers only one login-page scan; manual audit reference remains in [UI audit](ui-audit-saucedemo.md) |
-| Load testing                   | Separate discipline; `performance_glitch_user` used only for persona behavior                                         |
+| Area                           | Rationale                                                                                                                                |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Real payments / backends       | AUT is a demo storefront                                                                                                                 |
+| Full visual regression service | Cost vs value for training repo; one opt-in login baseline is kept local                                                                 |
+| Mobile native                  | Web-only mandate                                                                                                                         |
+| Comprehensive a11y audits      | Automation scans six pages for serious and critical violations only; manual audit reference remains in [UI audit](ui-audit-saucedemo.md) |
+| Load testing                   | Separate discipline; `performance_glitch_user` used only for persona behavior                                                            |
 
 Selector and journey details: [UI audit for SauceDemo](ui-audit-saucedemo.md).
 
@@ -86,8 +86,8 @@ Selector and journey details: [UI audit for SauceDemo](ui-audit-saucedemo.md).
 flowchart TB
     subgraph L1["Layer 1 — UI E2E (majority)"]
         direction LR
-        SM["@smoke · 7 scenarios + 18 persona checks"]
-        RG["@regression · 12 scenarios + 18 persona checks"]
+        SM["@smoke · 7 scenarios + 18 persona checks + 5 a11y checks"]
+        RG["@regression · 12 scenarios + 18 persona checks + 5 a11y checks"]
     end
     subgraph L2["Layer 2 — Network contracts"]
         API["tests/api · 5 scenarios"]
@@ -141,16 +141,17 @@ Full traceability from business capability → spec file → suite tag.
 
 ### Critical + smoke (PR gate)
 
-| Capability                | Spec                                                  | Tags                    |
-| ------------------------- | ----------------------------------------------------- | ----------------------- |
-| Valid login → inventory   | `tests/smoke/login-valid.spec.ts`                     | `@smoke @critical`      |
-| Product catalog visible   | `tests/smoke/products-list-visible.spec.ts`           | `@smoke`                |
-| Add item to cart          | `tests/smoke/add-product-to-cart.spec.ts`             | `@smoke`                |
-| Checkout happy path       | `tests/smoke/checkout-happy-path.spec.ts`             | `@smoke @critical`      |
-| Logout                    | `tests/smoke/logout.spec.ts`                          | `@smoke`                |
-| Alternate personas sanity | `tests/smoke/login-alternate-personas-sanity.spec.ts` | `@smoke`                |
-| Persona defects           | `tests/smoke/persona-defects.spec.ts`                 | `@smoke @regression`    |
-| Login accessibility smoke | `tests/smoke/login-accessibility.spec.ts`             | `@smoke @accessibility` |
+| Capability                  | Spec                                                  | Tags                                |
+| --------------------------- | ----------------------------------------------------- | ----------------------------------- |
+| Valid login → inventory     | `tests/smoke/login-valid.spec.ts`                     | `@smoke @critical`                  |
+| Product catalog visible     | `tests/smoke/products-list-visible.spec.ts`           | `@smoke`                            |
+| Add item to cart            | `tests/smoke/add-product-to-cart.spec.ts`             | `@smoke`                            |
+| Checkout happy path         | `tests/smoke/checkout-happy-path.spec.ts`             | `@smoke @critical`                  |
+| Logout                      | `tests/smoke/logout.spec.ts`                          | `@smoke`                            |
+| Alternate personas sanity   | `tests/smoke/login-alternate-personas-sanity.spec.ts` | `@smoke`                            |
+| Persona defects             | `tests/smoke/persona-defects.spec.ts`                 | `@smoke @regression`                |
+| Login accessibility smoke   | `tests/smoke/login-accessibility.spec.ts`             | `@smoke @accessibility`             |
+| Shopping-flow accessibility | `tests/smoke/shopping-flow-accessibility.spec.ts`     | `@smoke @regression @accessibility` |
 
 #### Persona defects
 
@@ -161,6 +162,14 @@ Full traceability from business capability → spec file → suite tag.
 - a defect that is not listed is an ordinary failure.
 
 The run summary lists the expected failures under "Known defects reproduced", and they count as passed in the summary, the dashboard and the pass rate.
+
+#### Known accessibility violations
+
+`tests/smoke/shopping-flow-accessibility.spec.ts` logs in as the `standard` user and scans five pages with axe: inventory, cart, checkout information, checkout overview and the confirmation page. It uses the helper the login scan uses, `src/utils/accessibility.ts`, which keeps the serious and critical violations of the WCAG 2.0 and 2.1 A and AA rules. SauceDemo is not ours to fix, so `src/data/known-a11y-violations.ts` lists, per page and axe rule, the violations the application is known to have, each with a reason and, where the browsers disagree, the browsers it fails in. Each page has one check that fails on any rule the registry does not list, and one check per listed rule, marked `test.fail()` with its reason, so:
+
+- a listed violation that reproduces is an expected failure, and the run stays green;
+- a listed violation that disappears is an unexpected pass, and the run goes red until its line is removed from the registry;
+- a violation that is not listed is an ordinary failure, and its message names the rule and the first element.
 
 ### Regression (nightly depth)
 

@@ -7,19 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Changed
-
-- A known defect is expected only at the step the registry names: the test is marked just
-  before that step, so a failure earlier in the same test turns the run red. The registry
-  names the broken half of add and remove (`add:<product>` or `remove:<product>`).
-
 ### Added
 
 - Persona defect checks: `tests/smoke/persona-defects.spec.ts` runs nine assertions as the
   standard user and as the problem user, and `src/data/known-defects.ts` lists the
   defects the application is known to have. A listed defect is an expected failure with
   its reason, shown under "Known defects reproduced" in the run summary and counted as
-  passed; one that disappears turns the run red.
+  passed; one that disappears turns the run red. A test is marked just before the step
+  the registry names, so a failure earlier in the same test turns the run red as well.
 - `npm audit` gate in Code Quality: high and critical advisories fail the build, and
   findings below that threshold are written to the job summary.
 - Auto-merge for Dependabot pull requests whose update type is not a major. Branch

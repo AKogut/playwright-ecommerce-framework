@@ -19,7 +19,7 @@ A **layered Playwright + TypeScript framework** targeting [SauceDemo](https://ww
 
 | Metric              |                                                                                                                                                         Value |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| Automated scenarios |                                                                                                                                                        **24** |
+| Automated scenarios |                                                                                                                                                        **42** |
 | Browsers (desktop)  |                                                                                                                                     Chromium, Firefox, WebKit |
 | PR merge gates      |                                                                                                                          `@critical` · `@smoke` · `tests/api` |
 | Nightly depth       |                                                                                                                             `@regression` (12 UI + 5 network) |
@@ -115,7 +115,7 @@ sequenceDiagram
 
 1. Read [Portfolio highlights](../README.md#portfolio-highlights) in the README.
 2. Open the **[live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/)** — latest `main` smoke run, with the full [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/) one click away.
-3. Skim the **[coverage matrix](test-strategy.md#coverage-matrix)** — 24 scenarios with file names.
+3. Skim the **[coverage matrix](test-strategy.md#coverage-matrix)** — 42 scenarios with file names.
 4. Review **[Architecture](architecture.md)** — layers and fixture model.
 5. Optional: clone, `npm ci`, `npm run test:smoke` ([Setup guide](setup-guide.md)).
 

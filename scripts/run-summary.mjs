@@ -1,5 +1,6 @@
 // Rich per-run summary for GitHub Actions. Reads the Playwright JSON report and
-// writes a status header, a per-suite/browser breakdown, and the slowest tests to
+// writes a status header, a per-suite/browser breakdown, the known defects that
+// reproduced, and the slowest tests to
 // $GITHUB_STEP_SUMMARY (and stdout). Complements flaky-report.mjs, which owns the
 // flaky-detection section and the FAIL_ON_FLAKY gate.
 
@@ -58,6 +59,15 @@ const buildLines = (report) => {
     lines.push('<details><summary>❌ Failed tests</summary>', '');
     for (const test of failures) {
       lines.push(`- \`${test.browser}\` ${test.title} — \`${test.file}\``);
+    }
+    lines.push('', '</details>', '');
+  }
+
+  const reproduced = tests.filter((test) => test.knownDefect !== null && test.outcome === 'passed');
+  if (reproduced.length > 0) {
+    lines.push('<details><summary>🐞 Known defects reproduced</summary>', '');
+    for (const test of reproduced) {
+      lines.push(`- \`${test.browser}\` ${test.title} — ${test.knownDefect || 'no reason given'}`);
     }
     lines.push('', '</details>', '');
   }

@@ -11,7 +11,8 @@ import { readFile } from 'node:fs/promises';
  * @property {string} suite         Derived suite slug: smoke | regression | critical | api | visual | untagged
  * @property {string} browser       chromium | firefox | webkit | unknown
  * @property {string} file
- * @property {string[]} attempts     Per-attempt statuses, in order
+ * @property {string[]} attempts     Per-attempt statuses, in order, judged against expectedStatus
+ * @property {string|null} knownDefect  Reason of a test marked test.fail(); null for any other test
  * @property {'passed'|'failed'|'flaky'|'skipped'} outcome  Final rolled-up outcome
  * @property {number} durationMs     Sum across attempts
  */
@@ -41,11 +42,28 @@ const rollUp = (attempts) => {
   return 'passed';
 };
 
+// A test marked test.fail() is expected to fail: its failed attempt is the pass,
+// and an attempt that passed or timed out is the failure.
+const judge = (status, expectedStatus) => {
+  if (expectedStatus !== 'failed') return status;
+  if (status === 'failed') return 'passed';
+  if (status === 'passed' || status === 'timedOut') return 'failed';
+  return status;
+};
+
+const knownDefectOf = (test) => {
+  if (test.expectedStatus !== 'failed') return null;
+  const annotation = (test.annotations ?? []).find((entry) => entry.type === 'fail');
+  return annotation?.description ?? '';
+};
+
 const walk = (suite, out) => {
   for (const nested of suite.suites ?? []) walk(nested, out);
   for (const spec of suite.specs ?? []) {
     for (const test of spec.tests ?? []) {
-      const attempts = (test.results ?? []).map((result) => result.status);
+      const attempts = (test.results ?? []).map((result) =>
+        judge(result.status, test.expectedStatus),
+      );
       out.push({
         title: test.title ?? spec.title ?? 'Unnamed test',
         projectName: test.projectName ?? 'unknown-project',
@@ -53,6 +71,7 @@ const walk = (suite, out) => {
         browser: deriveBrowser(test.projectName ?? ''),
         file: spec.file ?? 'unknown-file',
         attempts,
+        knownDefect: knownDefectOf(test),
         outcome: rollUp(attempts),
         durationMs: (test.results ?? []).reduce(
           (total, result) => total + asMs(result.duration),

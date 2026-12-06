@@ -86,8 +86,8 @@ Selector and journey details: [UI audit for SauceDemo](ui-audit-saucedemo.md).
 flowchart TB
     subgraph L1["Layer 1 — UI E2E (majority)"]
         direction LR
-        SM["@smoke · 7 scenarios"]
-        RG["@regression · 12 scenarios"]
+        SM["@smoke · 7 scenarios + 18 persona checks"]
+        RG["@regression · 12 scenarios + 18 persona checks"]
     end
     subgraph L2["Layer 2 — Network contracts"]
         API["tests/api · 5 scenarios"]
@@ -149,7 +149,18 @@ Full traceability from business capability → spec file → suite tag.
 | Checkout happy path       | `tests/smoke/checkout-happy-path.spec.ts`             | `@smoke @critical`      |
 | Logout                    | `tests/smoke/logout.spec.ts`                          | `@smoke`                |
 | Alternate personas sanity | `tests/smoke/login-alternate-personas-sanity.spec.ts` | `@smoke`                |
+| Persona defects           | `tests/smoke/persona-defects.spec.ts`                 | `@smoke @regression`    |
 | Login accessibility smoke | `tests/smoke/login-accessibility.spec.ts`             | `@smoke @accessibility` |
+
+#### Persona defects
+
+`tests/smoke/persona-defects.spec.ts` runs nine checks as the `standard` user and the same nine as the `problem` user: every product has its own image, sorting reorders the list, each of the six products can be added and removed, and checkout keeps the first and last name. `src/data/known-defects.ts` lists, per persona and check, the defects the application is known to have, each with a reason. A listed check is marked `test.fail()` with that reason, so:
+
+- a defect that reproduces is an expected failure, and the run stays green;
+- a defect that disappears is an unexpected pass, and the run goes red until its line is removed from the registry;
+- a defect that is not listed is an ordinary failure.
+
+The run summary lists the expected failures under "Known defects reproduced", and they count as passed in the summary, the dashboard and the pass rate.
 
 ### Regression (nightly depth)
 

@@ -49,7 +49,7 @@ flowchart TD
 ### Steps inside each test job
 
 1. `npm ci`, then the suite for the matrix browser (`test:critical:*`, `test:smoke:*`, `test:api:*`).
-2. **Test run summary** — `scripts/run-summary.mjs` writes status, counts, failures, and the slowest tests to the job summary.
+2. **Test run summary** — `scripts/run-summary.mjs` writes status, counts, failures, the known defects that reproduced, and the slowest tests to the job summary. A test marked `test.fail()` counts as passed when it fails and as failed when it passes.
 3. Artifact uploads (always): `run-json-<job>-<browser>`, `flakemetry-<job>-<browser>`, `allure-results-<job>-<browser>`, `playwright-report-<job>-<browser>`; on failure also `test-results-<job>-<browser>`.
 4. **Flaky test detection report** — `npm run report:flaky` with `FAIL_ON_FLAKY=true`, so a test that flakes within its own run fails the job.
 
@@ -78,7 +78,7 @@ Because the daily run deploys too, both trends gain one point per day even when 
 
 ## Nightly regression
 
-[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 17 tests per browser: 12 UI scenarios in `tests/regression` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and failure media; the `allure-report` job merges the results into an `allure-report-bundle` artifact. Nothing is deployed to GitHub Pages.
+[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 35 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and failure media; the `allure-report` job merges the results into an `allure-report-bundle` artifact. Nothing is deployed to GitHub Pages.
 
 ## Dependency updates
 

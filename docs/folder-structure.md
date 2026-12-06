@@ -34,6 +34,7 @@ Reference for where framework responsibilities live and where new code should be
 |   |   `-- run-environment-metadata.ts
 |   |-- data/
 |   |   |-- checkout.data.ts
+|   |   |-- known-defects.ts
 |   |   |-- products.ts
 |   |   `-- users.ts
 |   |-- fixtures/
@@ -84,6 +85,7 @@ Reference for where framework responsibilities live and where new code should be
 |       |-- checkout-happy-path.spec.ts
 |       |-- login-valid.spec.ts
 |       |-- logout.spec.ts
+|       |-- persona-defects.spec.ts
 |       `-- products-list-visible.spec.ts
 |-- .env.example
 |-- .nvmrc

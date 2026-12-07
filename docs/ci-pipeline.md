@@ -63,7 +63,7 @@ flowchart TD
 | `api`                                         | `tests/api` | Chromium, Firefox, WebKit | Same                                                                                       |
 | `flakemetry` (Flakemetry insight)             | —           | —                         | Sticky PR comment and `flakemetry/gate` status; skipped until secrets set                  |
 | `report` (Build report site)                  | —           | —                         | Dashboard (`index.html`, `badge.json`, `trend.json`) + Allure → `site-bundle`              |
-| `deploy-pages` (Deploy to GitHub Pages)       | —           | —                         | Publishes `site-bundle` to GitHub Pages on a push to `main` or the daily run (`main` only) |
+| `deploy-pages` (Deploy to GitHub Pages)       | —           | —                         | Deploys the Pages artifact that `report` packed, on a push to `main` or the daily run      |
 
 The `flakemetry` job uses the Flakemetry PR-comment and gate actions pinned to a full commit SHA rather than a branch, because they run with the Flakemetry token and write access to pull requests and statuses. Moving to a newer version of those actions means changing the SHA.
 

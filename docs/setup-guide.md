@@ -6,8 +6,8 @@ This guide is the source of truth for preparing a local environment and validati
 
 ## 1) Prerequisites
 
-- Node.js 24+ (`.nvmrc` is pinned to `26`)
-- npm 11+ (bundled with Node 24)
+- Node.js 26+ (`.nvmrc` is pinned to `26`)
+- npm 11+ (bundled with Node 26)
 - Git
 
 Optional but recommended:

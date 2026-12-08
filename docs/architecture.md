@@ -20,7 +20,7 @@ flowchart TD
     K --> M[Global teardown]
     L --> N[Base URL health check and run metadata]
     M --> O[Run duration and environment logging]
-    K --> P[Reporters: HTML, JUnit, JSON, Allure]
+    K --> P[Reporters: HTML, JUnit, JSON, Allure, Flakemetry]
 ```
 
 ## Runtime flow

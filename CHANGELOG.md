@@ -50,10 +50,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `@flakemetry/playwright-reporter` moved to 0.3.0. Each Playwright project is now
   recorded as the test's variant, so a test that fails only on WebKit reads as a WebKit
   failure in Flakemetry instead of as a flake on every browser.
+- The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
+  carries no version and reads as a major, so in the shared group it kept every `actions/*`
+  update from auto-merging.
 
 ### Removed
 
 - Empty `src/api/` placeholder directory.
+
+### Fixed
+
+- The deploy to GitHub Pages failing now and then with "No artifacts named github-pages
+  were found". The Pages artifact is now packed in the `report` job, a whole job before
+  `deploy-pages` lists it, and a retried deploy no longer uploads a second one.
+
+### Security
+
+- Every action in the workflows pinned to a full commit SHA, with its version in a comment.
 
 ## 2026-11-09
 

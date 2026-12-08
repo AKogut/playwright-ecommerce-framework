@@ -22,7 +22,7 @@ A **layered Playwright + TypeScript framework** targeting [SauceDemo](https://ww
 | Automated scenarios |                                                                                                                                                        **50** |
 | Browsers (desktop)  |                                                                                                                                     Chromium, Firefox, WebKit |
 | PR merge gates      |                                                                                                                          `@critical` · `@smoke` · `tests/api` |
-| Nightly depth       |                                                                                                                             `@regression` (12 UI + 5 network) |
+| Nightly depth       |                                                                                    `@regression` (12 UI + 18 persona + 5 a11y + 3 product detail + 5 network) |
 | Live report         | [Test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure](https://akogut.github.io/playwright-ecommerce-framework/allure/) |
 
 ---

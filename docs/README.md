@@ -24,11 +24,12 @@ Central index for the Playwright Ecommerce Framework. Each guide has a single re
 
 ### Engineering
 
-| Document                                | Description                                       |
-| --------------------------------------- | ------------------------------------------------- |
-| [Architecture](architecture.md)         | Layers, fixtures, runtime flow, design principles |
-| [Folder structure](folder-structure.md) | Repository layout and conventions for new code    |
-| [CI pipeline](ci-pipeline.md)           | GitHub Actions jobs, artifacts, Allure deployment |
+| Document                                            | Description                                                |
+| --------------------------------------------------- | ---------------------------------------------------------- |
+| [Architecture](architecture.md)                     | Layers, fixtures, runtime flow, design principles          |
+| [Folder structure](folder-structure.md)             | Repository layout and conventions for new code             |
+| [CI pipeline](ci-pipeline.md)                       | GitHub Actions jobs, artifacts, Allure deployment          |
+| [Flakemetry integration guide](flakemetry-guide.md) | Reporter wiring, public test history, pull request insight |
 
 ### Operations
 

@@ -8,7 +8,7 @@ Every test job runs inside the official Playwright image, which ships browsers a
 
 ## PR, `main`, and daily flow (Smoke Run)
 
-Triggered on pull requests (opened, synchronize, reopened), submitted reviews (approved, changes requested, commented), pushes to `main`, a daily schedule (`17 3 * * *`, 03:17 UTC), and manual dispatch. Runs in parallel with [Code Quality Checks](../.github/workflows/code-quality.yml) (typecheck, ESLint, Prettier) on pull requests and pushes.
+Triggered on pull requests (opened, synchronize, reopened), submitted reviews (approved, changes requested, commented), pushes to `main`, a daily schedule (`17 3 * * *`, 03:17 UTC), and manual dispatch. Runs in parallel with [Code Quality Checks](../.github/workflows/code-quality.yml) (typecheck, ESLint, Prettier, and `npm audit`, which fails on a high or critical advisory) on pull requests and pushes.
 
 ```mermaid
 flowchart TD
@@ -78,16 +78,18 @@ Because the daily run deploys too, both trends gain one point per day even when 
 
 ## Nightly regression
 
-[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 43 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts`, the 5 accessibility checks in `tests/smoke/shopping-flow-accessibility.spec.ts`, the 3 product detail checks in `tests/smoke/product-details.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and failure media; the `allure-report` job merges the results into an `allure-report-bundle` artifact. Nothing is deployed to GitHub Pages.
+[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 43 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts`, the 5 accessibility checks in `tests/smoke/shopping-flow-accessibility.spec.ts`, the 3 product detail checks in `tests/smoke/product-details.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and failure media; the `allure-report` job merges the results into an `allure-report-bundle` artifact. When a scheduled run fails, the `triage` job probes SauceDemo and comments on the open "Nightly regression failed" issue, or opens one, with the likely cause: the site, if it does not answer 200, otherwise the suite. Nothing is deployed to GitHub Pages.
 
 ## Dependency updates
 
 [Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly:
 
 - **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`). Major versions are not proposed; they are taken on deliberately.
-- **GitHub Actions** — all action updates arrive as one grouped pull request (`ci(deps)`). The commit-pinned Flakemetry actions are not touched.
+- **GitHub Actions** — every action is pinned to a full commit SHA with its version in a comment, and Dependabot bumps both together. Updates to `actions/*` arrive as one grouped pull request (`ci(deps)`), and the two Flakemetry actions arrive in a group of their own (`flakemetry-actions`).
 
 Playwright updates come through the npm group and need no workflow edit, because the container image is resolved from the lockfile. Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.
+
+[Dependabot auto-merge](../.github/workflows/dependabot-auto-merge.yml) turns on auto-merge (squash) for every Dependabot pull request that is not a major update, so it lands once the required checks pass; a major is left for review, with a note in the job summary. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they are always reviewed, and they do not hold back the `actions/*` updates.
 
 ## Related docs
 
@@ -96,4 +98,4 @@ Playwright updates come through the npm group and need no workflow edit, because
 - [Troubleshooting appendix](troubleshooting.md)
 - [Flakemetry integration guide](flakemetry-guide.md)
 - [Live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
-- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/dependabot.yml`
+- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/workflows/dependabot-auto-merge.yml`, `.github/dependabot.yml`

@@ -8,7 +8,7 @@ By contributing, you agree that your contributions are licensed under the [MIT L
 
 ## Development setup
 
-1. Use Node.js 24+ (project pin is in `.nvmrc`).
+1. Use Node.js 26+ (project pin is in `.nvmrc`).
 2. Install dependencies:
 
 ```bash
@@ -27,7 +27,7 @@ cp .env.example .env
 
 - Create a feature branch from `main`.
 - Keep PRs focused and reviewable (one logical change set per PR).
-- Use meaningful commit messages (Conventional Commits recommended, e.g. `feat:`, `fix:`, `docs:`, `test:`).
+- Use meaningful commit messages in Conventional Commits form (e.g. `feat:`, `fix:`, `docs:`, `test:`); the Husky `commit-msg` hook runs commitlint and rejects any other.
 
 Before pushing:
 

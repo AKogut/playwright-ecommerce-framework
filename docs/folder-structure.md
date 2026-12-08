@@ -8,6 +8,7 @@ Reference for where framework responsibilities live and where new code should be
 .
 |-- .github/workflows/
 |   |-- code-quality.yml
+|   |-- dependabot-auto-merge.yml
 |   |-- nightly-regression.yml
 |   `-- pr-review-smoke.yml
 |-- docs/
@@ -17,6 +18,7 @@ Reference for where framework responsibilities live and where new code should be
 |   |-- architecture.md
 |   |-- ci-pipeline.md
 |   |-- demo-screenshots.md
+|   |-- flakemetry-guide.md
 |   |-- folder-structure.md
 |   |-- setup-guide.md
 |   |-- tag-strategy.md
@@ -24,7 +26,11 @@ Reference for where framework responsibilities live and where new code should be
 |   |-- troubleshooting.md
 |   `-- ui-audit-saucedemo.md
 |-- scripts/
-|   `-- flaky-report.mjs
+|   |-- lib/playwright-results.mjs
+|   |-- build-dashboard.mjs
+|   |-- flaky-report.mjs
+|   |-- record-demo.mjs
+|   `-- run-summary.mjs
 |-- src/
 |   |-- config/
 |   |   |-- allure-reporter.ts
@@ -83,20 +89,29 @@ Reference for where framework responsibilities live and where new code should be
 |   |   |-- login-empty-password.spec.ts
 |   |   |-- login-empty-username.spec.ts
 |   |   |-- login-invalid-credentials.spec.ts
-|   |   `-- login-locked-user.spec.ts
-|   `-- smoke/
-|       |-- add-product-to-cart.spec.ts
-|       |-- checkout-happy-path.spec.ts
-|       |-- login-valid.spec.ts
-|       |-- logout.spec.ts
-|       |-- persona-defects.spec.ts
-|       |-- product-details.spec.ts
-|       |-- products-list-visible.spec.ts
-|       `-- shopping-flow-accessibility.spec.ts
+|   |   |-- login-locked-user.spec.ts
+|   |   |-- login-performance-user.spec.ts
+|   |   `-- login-problem-user.spec.ts
+|   |-- smoke/
+|   |   |-- add-product-to-cart.spec.ts
+|   |   |-- checkout-happy-path.spec.ts
+|   |   |-- login-accessibility.spec.ts
+|   |   |-- login-alternate-personas-sanity.spec.ts
+|   |   |-- login-valid.spec.ts
+|   |   |-- logout.spec.ts
+|   |   |-- persona-defects.spec.ts
+|   |   |-- product-details.spec.ts
+|   |   |-- products-list-visible.spec.ts
+|   |   `-- shopping-flow-accessibility.spec.ts
+|   `-- visual/
+|       |-- login-page.visual.spec.ts-snapshots/
+|       `-- login-page.visual.spec.ts
 |-- .env.example
 |-- .nvmrc
 |-- CONTRIBUTING.md
 |-- LICENSE
+|-- allurerc.mjs
+|-- flakemetry.yml
 |-- playwright.config.ts
 |-- package.json
 `-- tsconfig.json
@@ -109,10 +124,12 @@ Reference for where framework responsibilities live and where new code should be
 - `src/page-objects`: UI workflows and assertions for each page/component
 - `src/selectors`: single source of selector truth for page objects
 - `src/data`: deterministic and generated input datasets
-- `src/utils`: cross-cutting helpers (logging, error handling, naming)
+- `src/utils`: cross-cutting helpers (logging, error handling, naming, accessibility scans)
 - `tests/smoke`: high-signal critical-path checks
 - `tests/regression`: broader coverage for negative and edge flows
 - `tests/api`: network interception and HAR-driven scenarios
+- `tests/visual`: opt-in login screenshot baseline (`npm run test:visual`)
+- `scripts`: CI reporting (run summary, flaky report, dashboard build) and the README demo recording
 - `docs`: framework guides and architectural references
 
 ## Conventions for adding new code

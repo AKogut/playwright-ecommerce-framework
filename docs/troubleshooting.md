@@ -54,7 +54,7 @@ flowchart TD
 
 ```bash
 nvm use || nvm install
-node --version    # expect v24.x
+node --version    # expect v26.x
 npm ci
 ```
 

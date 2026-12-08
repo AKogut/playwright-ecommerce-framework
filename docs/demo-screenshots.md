@@ -62,3 +62,5 @@ npm run test:headed -- tests/smoke/login-valid.spec.ts
 ```
 
 Replace assets under `docs/assets/` and verify captions still match DOM landmarks (`data-test` ids).
+
+The animated `docs/assets/demo-run.gif` at the top of the README is recorded with `npm run demo:record`, which writes a video to `test-results/demo/`; the header of `scripts/record-demo.mjs` gives the `ffmpeg` commands that turn it into the GIF.

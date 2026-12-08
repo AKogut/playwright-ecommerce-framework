@@ -129,11 +129,11 @@ than adding a new comment.
 genuinely new against `main`, and which are tests that already flake there.
 
 The gate runs **report-only** (`fail-on-gate: false`). That is deliberate, not an oversight:
-the `critical` job already runs `report:flaky` with `FAIL_ON_FLAKY: true`, which fails on a
-test that flaked _within its own run_. The gate answers a different question — new versus
-already-known-flaky on the base branch — and if both decided the build, the local check would
-fire first and the gate's verdict would never matter. Decide which of the two should own the
-outcome, then either drop `fail-on-gate: false` or drop `FAIL_ON_FLAKY`.
+the `critical`, `smoke` and `api` jobs already run `report:flaky` with `FAIL_ON_FLAKY: true`,
+which fails on a test that flaked _within its own run_. The gate answers a different
+question — new versus already-known-flaky on the base branch — and if both decided the build,
+the local check would fire first and the gate's verdict would never matter. Decide which of
+the two should own the outcome, then either drop `fail-on-gate: false` or drop `FAIL_ON_FLAKY`.
 
 The job sits outside the browser matrix on purpose: the summary is per commit, so posting
 from three parallel jobs would have them racing for the same sticky comment.
@@ -142,7 +142,8 @@ Both actions are pinned to a full commit SHA of the Flakemetry repository rather
 `main`. They run with the Flakemetry token and write access to pull requests and statuses,
 and actions are downloaded when the job starts even if their steps are later skipped, so a
 branch reference would let any change on Flakemetry's `main` affect this repository's pull
-requests. To adopt a newer version, change the SHA in both `uses:` lines.
+requests. Dependabot proposes a newer SHA for both `uses:` lines in a pull request of its own
+(the `flakemetry-actions` group), which is left for review rather than auto-merged.
 
 Until the secrets are set both steps are skipped, so the job is inert — including on forks,
 where secrets are not available.

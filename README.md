@@ -100,8 +100,8 @@ Full index and reading paths: **[Documentation hub](docs/README.md)**
 
 Prerequisites:
 
-- Node.js 24+ (project pin in `.nvmrc`)
-- npm 11+ (installed with Node 24)
+- Node.js 26+ (project pin in `.nvmrc`)
+- npm 11+ (installed with Node 26)
 
 ```bash
 cp .env.example .env
@@ -181,7 +181,7 @@ During GitHub Actions runs:
 
 - Playwright HTML report artifacts are uploaded as `playwright-report-<job>-<browser>`.
 - Raw Allure results are uploaded as `allure-results-<job>-<browser>`.
-- Per-job Playwright JSON (`run-json-<job>-<browser>`) and the Flakemetry batch (`flakemetry-<job>-<browser>`) are uploaded on every run.
+- The Flakemetry batch (`flakemetry-<job>-<browser>`) is uploaded on every run, and the Smoke Run also uploads per-job Playwright JSON (`run-json-<job>-<browser>`).
 - The Smoke Run publishes the combined dashboard and merged Allure HTML as `site-bundle`; the nightly Regression Run produces a merged `allure-report-bundle`.
 - On failing jobs, `test-results-<job>-<browser>` includes screenshots, videos, traces.
 

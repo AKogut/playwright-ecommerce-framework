@@ -30,8 +30,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the registry names, so a failure earlier in the same test turns the run red as well.
 - `npm audit` gate in Code Quality: high and critical advisories fail the build, and
   findings below that threshold are written to the job summary.
-- Auto-merge for Dependabot pull requests whose update type is not a major. Branch
-  protection still requires all nine checks, so nothing merges unverified.
 - Triage job on the nightly regression: when a scheduled run fails it probes the
   application under test and opens a single issue, distinguishing a broken suite from
   a demo site that is unavailable.
@@ -51,8 +49,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   recorded as the test's variant, so a test that fails only on WebKit reads as a WebKit
   failure in Flakemetry instead of as a flake on every browser.
 - The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
-  carries no version and reads as a major, so in the shared group it kept every `actions/*`
-  update from auto-merging.
+  carries no version and reads as a major, so in the shared group it made every `actions/*`
+  update read as a major too.
 
 ### Removed
 

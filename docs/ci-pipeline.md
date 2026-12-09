@@ -89,7 +89,7 @@ Because the daily run deploys too, both trends gain one point per day even when 
 
 Playwright updates come through the npm group and need no workflow edit, because the container image is resolved from the lockfile. Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.
 
-[Dependabot auto-merge](../.github/workflows/dependabot-auto-merge.yml) turns on auto-merge (squash) for every Dependabot pull request that is not a major update, so it lands once the required checks pass; a major is left for review, with a note in the job summary. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they are always reviewed, and they do not hold back the `actions/*` updates.
+Nothing merges a Dependabot pull request on its own. Each one waits, with its required checks, until the owner merges it or tells the portfolio's maintenance agent to. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they do not make the `actions/*` updates read as a major too.
 
 ## Related docs
 
@@ -98,4 +98,4 @@ Playwright updates come through the npm group and need no workflow edit, because
 - [Troubleshooting appendix](troubleshooting.md)
 - [Flakemetry integration guide](flakemetry-guide.md)
 - [Live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
-- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/workflows/dependabot-auto-merge.yml`, `.github/dependabot.yml`
+- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/dependabot.yml`

@@ -8,7 +8,6 @@ Reference for where framework responsibilities live and where new code should be
 .
 |-- .github/workflows/
 |   |-- code-quality.yml
-|   |-- dependabot-auto-merge.yml
 |   |-- nightly-regression.yml
 |   `-- pr-review-smoke.yml
 |-- docs/

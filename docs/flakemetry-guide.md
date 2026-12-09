@@ -143,7 +143,7 @@ Both actions are pinned to a full commit SHA of the Flakemetry repository rather
 and actions are downloaded when the job starts even if their steps are later skipped, so a
 branch reference would let any change on Flakemetry's `main` affect this repository's pull
 requests. Dependabot proposes a newer SHA for both `uses:` lines in a pull request of its own
-(the `flakemetry-actions` group), which is left for review rather than auto-merged.
+(the `flakemetry-actions` group), which waits for review like every Dependabot pull request.
 
 Until the secrets are set both steps are skipped, so the job is inert — including on forks,
 where secrets are not available.

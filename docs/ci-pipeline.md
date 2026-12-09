@@ -84,12 +84,12 @@ Because the daily run deploys too, both trends gain one point per day even when 
 
 [Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly:
 
-- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`). Major versions are not proposed; they are taken on deliberately.
+- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`), and the Flakemetry reporter arrives in a group of its own (`flakemetry`). Major versions are not proposed; they are taken on deliberately.
 - **GitHub Actions** — every action is pinned to a full commit SHA with its version in a comment, and Dependabot bumps both together. Updates to `actions/*` arrive as one grouped pull request (`ci(deps)`), and the two Flakemetry actions arrive in a group of their own (`flakemetry-actions`).
 
 Playwright updates come through the npm group and need no workflow edit, because the container image is resolved from the lockfile. Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.
 
-Nothing merges a Dependabot pull request on its own. Each one waits, with its required checks, until the owner merges it or tells the portfolio's maintenance agent to. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they do not make the `actions/*` updates read as a major too.
+Nothing merges a Dependabot pull request on its own. Each one waits, with its required checks, until the owner merges it or tells the portfolio's maintenance agent to. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they do not make the `actions/*` updates read as a major too. The reporter has its own group for the same reason: it is below 1.0, where a minor version may break and reads as a major, so in the npm group it would make every minor and patch update read as one.
 
 ## Related docs
 

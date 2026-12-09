@@ -51,6 +51,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
   carries no version and reads as a major, so in the shared group it made every `actions/*`
   update read as a major too.
+- `@flakemetry/*` packages get a Dependabot group of their own as well. The reporter is
+  below 1.0, where a minor update may break and reads as a major, so in the npm group it
+  would make every minor and patch update read as a major.
 
 ### Removed
 

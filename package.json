@@ -75,7 +75,7 @@
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
     "@faker-js/faker": "^10.4.0",
-    "@flakemetry/playwright-reporter": "^0.3.3",
+    "@flakemetry/playwright-reporter": "^0.3.5",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "allure": "^3.33.0",

@@ -48,6 +48,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `@flakemetry/playwright-reporter` moved to 0.3.0. Each Playwright project is now
   recorded as the test's variant, so a test that fails only on WebKit reads as a WebKit
   failure in Flakemetry instead of as a flake on every browser.
+- `@flakemetry/playwright-reporter` moved to 0.3.5. A known defect or accessibility
+  violation marked `test.fail()` is now recorded in Flakemetry as Playwright counts it.
+  An expected failure is a pass, where it used to be a failure with the assertion's
+  error, and a defect that disappears is a failure.
 - The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
   carries no version and reads as a major, so in the shared group it made every `actions/*`
   update read as a major too.

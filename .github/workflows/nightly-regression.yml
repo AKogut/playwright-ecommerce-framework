@@ -208,6 +208,7 @@ jobs:
       - name: Open or update the triage issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           VERDICT: ${{ steps.probe.outputs.verdict }}
           DETAIL: ${{ steps.probe.outputs.detail }}
@@ -224,7 +225,7 @@ jobs:
             "" \
             "$DETAIL" \
             "" \
-            "This issue is reopened and commented on by each failing nightly run, and is closed by hand once the cause is resolved.")
+            "Each failing nightly run comments on this issue while it is open. Close it by hand once the cause is resolved.")
           existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"

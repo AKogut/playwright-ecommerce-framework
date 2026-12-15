@@ -65,6 +65,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Cart checks that also passed on the product list. Both pages mark a product name with
+  the same class, so the cart page object now looks only inside the cart, and the add and
+  remove specs check the exact list of products in it.
+- The triage job of the nightly regression could not open its issue, because it has no
+  checkout and did not name the repository to `gh`.
 - The deploy to GitHub Pages failing now and then with "No artifacts named github-pages
   were found". The Pages artifact is now packed in the `report` job, a whole job before
   `deploy-pages` lists it, and a retried deploy no longer uploads a second one.

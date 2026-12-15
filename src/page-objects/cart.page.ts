@@ -13,7 +13,7 @@ export class CartPage extends BasePage {
     super(page);
     this.root = page.locator(cartSelectors.root);
     this.title = page.locator(cartSelectors.title);
-    this.itemNames = page.locator(cartSelectors.itemNames);
+    this.itemNames = this.root.locator(cartSelectors.itemNames);
     this.checkoutButton = page.locator(cartSelectors.checkoutButton);
   }
 
@@ -27,7 +27,7 @@ export class CartPage extends BasePage {
   }
 
   private removeButton(productName: string): Locator {
-    return this.page.locator(cartSelectors.removeButton(toProductSlug(productName)));
+    return this.root.locator(cartSelectors.removeButton(toProductSlug(productName)));
   }
 
   productNameItem(productName: string): Locator {
@@ -36,11 +36,6 @@ export class CartPage extends BasePage {
 
   async removeProduct(productName: string): Promise<void> {
     await this.click(this.removeButton(productName));
-  }
-
-  async getItemNames(): Promise<string[]> {
-    const names = await this.itemNames.allInnerTexts();
-    return names.map((name) => name.trim());
   }
 
   async proceedToCheckout(): Promise<void> {

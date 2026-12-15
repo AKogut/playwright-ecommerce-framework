@@ -4,7 +4,7 @@ test('remove product from cart @regression', async ({ auth, productsPage, cartPa
   await auth.loginAsStandardUser();
   await productsPage.addProductToCart(products.backpack);
   await productsPage.openCart();
+  await expect(cartPage.itemNames).toHaveText([products.backpack]);
   await cartPage.removeProduct(products.backpack);
-  const names = await cartPage.getItemNames();
-  expect(names).not.toContain(products.backpack);
+  await expect(cartPage.itemNames).toHaveCount(0);
 });

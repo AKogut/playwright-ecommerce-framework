@@ -9,5 +9,5 @@ test('user can add a product to cart @smoke', async ({
   await auth.loginAsStandardUser();
   await productsPage.addProductToCart(products.backpack);
   await productsPage.openCart();
-  await expect(cartPage.productNameItem(products.backpack)).toBeVisible();
+  await expect(cartPage.itemNames).toHaveText([products.backpack]);
 });

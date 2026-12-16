@@ -52,6 +52,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   violation marked `test.fail()` is now recorded in Flakemetry as Playwright counts it.
   An expected failure is a pass, where it used to be a failure with the assertion's
   error, and a defect that disappears is a failure.
+- `@flakemetry/playwright-reporter` moved to 1.0.0, its first stable release. Nothing in
+  the configuration changes. From here a breaking change comes only in a new major, so
+  `^1.0.0` takes new features and fixes. The two commit-pinned Flakemetry actions moved to
+  the same release, `v2026.12.16`.
 - The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
   carries no version and reads as a major, so in the shared group it made every `actions/*`
   update read as a major too.

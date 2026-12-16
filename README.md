@@ -183,6 +183,7 @@ During GitHub Actions runs:
 - Raw Allure results are uploaded as `allure-results-<job>-<browser>`.
 - The Flakemetry batch (`flakemetry-<job>-<browser>`) is uploaded on every run, and the Smoke Run also uploads per-job Playwright JSON (`run-json-<job>-<browser>`).
 - The Smoke Run publishes the combined dashboard and merged Allure HTML as `site-bundle`; the nightly Regression Run produces a merged `allure-report-bundle`.
+- The nightly Regression Run posts one message about all three browsers to Discord when the repository secret `FLAKEMETRY_DISCORD_WEBHOOK` is set.
 - On failing jobs, `test-results-<job>-<browser>` includes screenshots, videos, traces.
 
 After merge to `main`, the Smoke Run workflow deploys the dashboard and Allure report to GitHub Pages (`deploy-pages`). See [CI pipeline diagram](docs/ci-pipeline.md) for the full flow.

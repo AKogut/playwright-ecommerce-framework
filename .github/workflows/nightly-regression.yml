@@ -179,6 +179,59 @@ jobs:
           path: allure-report/
           retention-days: 30
 
+  discord:
+    name: Report to Discord
+    needs: [regression]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # By name, not by pattern: a pattern that matches a single artifact unpacks it
+      # without its own folder, so one browser's results would be read as none.
+      - name: Download the Chromium results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: flakemetry-regression-chromium
+          path: results/chromium
+
+      - name: Download the Firefox results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: flakemetry-regression-firefox
+          path: results/firefox
+
+      - name: Download the WebKit results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: flakemetry-regression-webkit
+          path: results/webkit
+
+      # A browser without results is reported as a failure. --no keeps npx to the CLI
+      # in the lockfile, so this step never downloads code next to the secret.
+      - name: Post the report
+        env:
+          FLAKEMETRY_DISCORD_WEBHOOK: ${{ secrets.FLAKEMETRY_DISCORD_WEBHOOK }}
+        run: >-
+          npx --no -- flakemetry discord
+          --title "SauceDemo regression, nightly"
+          --suite "Chromium=results/chromium"
+          --suite "Firefox=results/firefox"
+          --suite "WebKit=results/webkit"
+          --history-url https://akogut.github.io/flakemetry/demo/playwright/flaky.html
+
   triage:
     name: Triage a failed run
     needs: [regression]

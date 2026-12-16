@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Nightly report in Discord: the `discord` job of the Regression Run posts one message
+  about the three browsers with `flakemetry discord`, from the batches the reporter
+  already writes. It needs the repository secret `FLAKEMETRY_DISCORD_WEBHOOK`, and posts
+  nothing without it. `@flakemetry/cli` is a new dev dependency.
 - Product detail checks: `tests/smoke/product-details.spec.ts` opens the detail page of a
   product as the standard user and checks that its name and price match the list, that
   the product can be added and removed there, and that going back to the list keeps the

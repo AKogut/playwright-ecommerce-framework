@@ -127,7 +127,7 @@ Reference for where framework responsibilities live and where new code should be
 - `tests/smoke`: high-signal critical-path checks
 - `tests/regression`: broader coverage for negative and edge flows
 - `tests/api`: network interception and HAR-driven scenarios
-- `tests/visual`: opt-in login screenshot baseline (`npm run test:visual`)
+- `tests/visual`: login screenshot check with a baseline for Linux (CI) and one for macOS (`npm run test:visual`)
 - `scripts`: CI reporting (run summary, flaky report, dashboard build) and the README demo recording
 - `docs`: framework guides and architectural references
 

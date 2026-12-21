@@ -8,14 +8,14 @@ This guide defines how test tags map to suites and Playwright projects in this r
 - `@regression`: broader behavior coverage, including negative and edge cases.
 - `@critical`: highest-priority checks for production readiness (must stay stable).
 - `@accessibility`: focused WCAG smoke checks that also belong to a functional suite.
-- `@visual`: opt-in screenshot comparisons that run through the dedicated visual project.
+- `@visual`: screenshot comparisons that run through the dedicated visual project.
 
 ## Tagging rules
 
 1. Every UI test should include either `@smoke` or `@regression`.
 2. `@critical` is a priority marker and should be used together with `@smoke` for must-pass flows.
 3. `@accessibility` is an overlay tag and should be paired with `@smoke` or `@regression`.
-4. `@visual` specs live under `tests/visual` and are intentionally run through `npm run test:visual`.
+4. `@visual` specs live under `tests/visual` and run through `npm run test:visual`, locally and in the `visual` job of the Smoke Run.
 5. API/network specs stay under `tests/api` and are currently tagged as `@regression`.
 6. Untagged tests are treated as a hygiene problem and should be fixed quickly.
 

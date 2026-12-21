@@ -26,15 +26,18 @@ flowchart TD
         C[critical — Chromium]
         S[smoke — Chromium, Firefox, WebKit]
         A[api — Chromium, Firefox, WebKit]
+        V[visual — Chromium]
     end
 
     IMG --> C
     IMG --> S
     IMG --> A
+    IMG --> V
 
     C --> ART[Per job/browser: run summary + artifacts + flaky check]
     S --> ART
     A --> ART
+    V --> ART
 
     ART --> FM{pull request?}
     FM -->|yes| INSIGHT[flakemetry: sticky PR comment + gate status]
@@ -48,7 +51,7 @@ flowchart TD
 
 ### Steps inside each test job
 
-1. `npm ci`, then the suite for the matrix browser (`test:critical:*`, `test:smoke:*`, `test:api:*`).
+1. `npm ci`, then the suite for the matrix browser (`test:critical:*`, `test:smoke:*`, `test:api:*`), or `test:visual` in the `visual` job.
 2. **Test run summary** — `scripts/run-summary.mjs` writes status, counts, failures, the known defects that reproduced, and the slowest tests to the job summary. A test marked `test.fail()` counts as passed when it fails and as failed when it passes.
 3. Artifact uploads (always): `run-json-<job>-<browser>`, `flakemetry-<job>-<browser>`, `allure-results-<job>-<browser>`, `playwright-report-<job>-<browser>`; on failure also `test-results-<job>-<browser>`.
 4. **Flaky test detection report** — `npm run report:flaky` with `FAIL_ON_FLAKY=true`, so a test that flakes within its own run fails the job.
@@ -61,6 +64,7 @@ flowchart TD
 | `critical`                                    | `@critical` | Chromium                  | Run summary, artifacts listed above                                                        |
 | `smoke`                                       | `@smoke`    | Chromium, Firefox, WebKit | Same                                                                                       |
 | `api`                                         | `tests/api` | Chromium, Firefox, WebKit | Same                                                                                       |
+| `visual`                                      | `@visual`   | Chromium                  | Same; on failure the expected, actual and diff images are in `test-results-*`              |
 | `flakemetry` (Flakemetry insight)             | —           | —                         | Sticky PR comment and `flakemetry/gate` status; skipped until secrets set                  |
 | `report` (Build report site)                  | —           | —                         | Dashboard (`index.html`, `badge.json`, `trend.json`) + Allure → `site-bundle`              |
 | `deploy-pages` (Deploy to GitHub Pages)       | —           | —                         | Deploys the Pages artifact that `report` packed, on a push to `main` or the daily schedule |

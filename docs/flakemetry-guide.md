@@ -129,7 +129,7 @@ than adding a new comment.
 genuinely new against `main`, and which are tests that already flake there.
 
 The gate runs **report-only** (`fail-on-gate: false`). That is deliberate, not an oversight:
-the `critical`, `smoke` and `api` jobs already run `report:flaky` with `FAIL_ON_FLAKY: true`,
+the `critical`, `smoke`, `api` and `visual` jobs already run `report:flaky` with `FAIL_ON_FLAKY: true`,
 which fails on a test that flaked _within its own run_. The gate answers a different
 question — new versus already-known-flaky on the base branch — and if both decided the build,
 the local check would fire first and the gate's verdict would never matter. Decide which of

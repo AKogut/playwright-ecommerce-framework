@@ -71,7 +71,7 @@ mindmap
 | Area                           | Rationale                                                                                                                                |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Real payments / backends       | AUT is a demo storefront                                                                                                                 |
-| Full visual regression service | Cost vs value for training repo; one opt-in login baseline is kept local                                                                 |
+| Full visual regression service | Cost vs value for training repo; one login baseline is compared in CI                                                                    |
 | Mobile native                  | Web-only mandate                                                                                                                         |
 | Comprehensive a11y audits      | Automation scans six pages for serious and critical violations only; manual audit reference remains in [UI audit](ui-audit-saucedemo.md) |
 | Load testing                   | Separate discipline; `performance_glitch_user` used only for persona behavior                                                            |
@@ -119,6 +119,7 @@ flowchart LR
     PR[Pull request] --> CR["@critical · Chromium"]
     PR --> SM["@smoke · 3 browsers"]
     PR --> API["tests/api · 3 browsers"]
+    PR --> VS["@visual · Chromium"]
     NT[Nightly 01:00 UTC] --> RG["@regression · 3 browsers"]
 ```
 
@@ -128,7 +129,7 @@ flowchart LR
 | **Smoke**      | `@smoke`               | Core journey confidence      | PR Smoke Run     | Chromium, Firefox, WebKit |
 | **Regression** | `@regression`          | Negatives, edge cases, depth | Nightly + local  | All three                 |
 | **API**        | `tests/api`            | Network fixture contracts    | PR Smoke Run     | All three (`workers=1`)   |
-| **Visual**     | `@visual`              | Login screenshot baseline    | Local opt-in     | Chromium                  |
+| **Visual**     | `@visual`              | Login screenshot baseline    | PR Smoke Run     | Chromium                  |
 | **Hygiene**    | `untagged-chromium`    | Detect missing tags          | Local / optional | Chromium                  |
 
 Tag mechanics and commands: [Tag strategy](tag-strategy.md). Pipeline diagram: [CI pipeline](ci-pipeline.md).

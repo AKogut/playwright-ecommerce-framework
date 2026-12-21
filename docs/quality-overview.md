@@ -81,7 +81,7 @@ Visual proof: [Demo screenshots](demo-screenshots.md).
 | **Tag hygiene**                | `untagged-chromium` project catches classification gaps                    |
 | **Failure observability**      | Screenshot, video, trace on failure; Allure in CI                          |
 | **Cross-browser confidence**   | Matrix jobs per suite ([CI pipeline](ci-pipeline.md))                      |
-| **Focused quality checks**     | Accessibility scans of six pages and opt-in login visual baseline          |
+| **Focused quality checks**     | Accessibility scans of six pages and a login visual baseline               |
 | **Documentation traceability** | [Coverage matrix](test-strategy.md#coverage-matrix) maps capability → spec |
 
 ---

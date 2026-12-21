@@ -60,6 +60,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the configuration changes. From here a breaking change comes only in a new major, so
   `^1.0.0` takes new features and fixes. The two commit-pinned Flakemetry actions moved to
   the same release, `v2026.12.16`.
+- `@flakemetry/playwright-reporter` moved to 1.2.1 and `@flakemetry/cli` to 1.3.0. A run
+  that Playwright passed after a retry is now recorded as passed, and an error outside the
+  tests, such as a file that does not load, shows in the run as a failure of its own. The
+  two commit-pinned Flakemetry actions moved to the same release, `v2026.12.18.3`.
 - The two commit-pinned Flakemetry actions get a Dependabot group of their own. A SHA bump
   carries no version and reads as a major, so in the shared group it made every `actions/*`
   update read as a major too.

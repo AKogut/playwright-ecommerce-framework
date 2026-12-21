@@ -36,6 +36,7 @@ flowchart TD
 | Unexpected specs in untagged run    | Missing suite or overlay tag  | [Untagged tests](#untagged-tests-discovered)                    |
 | Passes locally, fails in CI         | Timing / parallelism / env    | [Flaky failures](#flaky-or-order-dependent-failures)            |
 | API specs pass alone, fail in batch | Route leakage                 | [API interference](#api-tests-interfere-with-each-other)        |
+| Screenshot differs or is missing    | UI or rendering change        | [Visual check](#visual-check-fails)                             |
 | Commit rejected                     | Husky / lint                  | [Static analysis](#eslint-or-prettier-failures-on-commit)       |
 | Empty Allure locally                | No prior test run             | [Allure stale](#allure-report-empty-or-stale)                   |
 | Cannot find trace from PR           | Wrong artifact                | [CI artifacts](#ci-artifacts-hard-to-find)                      |
@@ -175,6 +176,20 @@ npm run test:smoke:chromium   # smoke test one project
 - Keep `npm run test:api` at `--workers=1` (do not parallelize API suite)
 - Call `network.clearRoutes()` when overriding routes mid-spec
 - Pattern reference: `tests/api/network-intercept-clear-routes.spec.ts`
+
+---
+
+### Visual check fails
+
+**Symptom:** `toHaveScreenshot` reports different pixels, or that a snapshot does not exist.
+
+| Step         | Action                                                                                                                                                                                                                       |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Diagnose** | Open the expected, actual and diff images in `test-results-visual-chromium` or the HTML report                                                                                                                               |
+| **Fix**      | If the page is broken, it is a finding, not a baseline to refresh                                                                                                                                                            |
+| **Fix**      | If the change is intended, refresh both baselines: `npm run test:visual:update` on macOS writes the `darwin` one, and `login-page-actual.png` from the failed CI run, committed as the `linux` one, is what CI compares with |
+
+**Prevention:** No pixel may differ, so read a red check after a Playwright upgrade as a rendering change first. There is no baseline for Windows: the first run there writes one and fails.
 
 ---
 

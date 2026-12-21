@@ -77,6 +77,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The visual check of the login page could not fail. Without `RUN_VISUAL_TESTS` it returned
+  before opening the page and counted as passed, and no workflow ran it. The variable is
+  gone, the Smoke Run has a `visual` job that compares against a Linux baseline, and the
+  allowance of 1% of the pixels is gone too: a missing logo changes 303 pixels, and 9,216
+  were allowed.
 - Cart checks that also passed on the product list. Both pages mark a product name with
   the same class, so the cart page object now looks only inside the cart, and the add and
   remove specs check the exact list of products in it.

@@ -21,7 +21,7 @@ Production-style Playwright + TypeScript E2E framework for [SauceDemo](https://w
 
 - **Problem:** E-commerce E2E suites become hard to maintain when selectors, test data, and reporting logic live inside individual specs.
 - **Solution:** A layered Playwright + TypeScript framework with Page Objects, merged fixtures, tagged suites, and CI workflows that merge Allure results across browsers.
-- **Result:** Faster PR feedback (parallel critical, smoke, and API jobs), reproducible triage artifacts, and a live test-health dashboard plus Allure report published after every merge to `main`.
+- **Result:** Faster PR feedback (parallel critical, smoke, API, and visual jobs), reproducible triage artifacts, and a live test-health dashboard plus Allure report published after every merge to `main`.
 
 [![Playwright](https://img.shields.io/badge/Playwright-45ba4b?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -47,7 +47,7 @@ The shopping-flow accessibility checks scan the inventory, cart, checkout inform
 Operational metrics:
 
 - Smoke duration target: approximately 3-5 minutes in CI for the full browser matrix.
-- Browser matrix: Chromium, Firefox, and WebKit for smoke, regression, and API suites; critical PR gate runs Chromium.
+- Browser matrix: Chromium, Firefox, and WebKit for smoke, regression, and API suites; the critical PR gate and the login screenshot check run Chromium.
 - Retry policy: CI retries failed tests twice; local runs use zero retries for faster feedback.
 
 ## Quality at a glance
@@ -156,7 +156,7 @@ npm run test:critical:webkit
 # focused quality checks
 npm run test:accessibility
 npm run test:visual
-npm run test:visual:update # refresh visual baseline after intentional UI changes
+npm run test:visual:update # refresh the baseline of your platform after an intentional UI change
 
 # static checks
 npm run typecheck

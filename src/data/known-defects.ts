@@ -12,9 +12,6 @@ const REMOVE_DOES_NOTHING = 'Remove does nothing for this product';
 
 export const KNOWN_DEFECTS: DefectRegistry = {
   problem: {
-    'unique-images': 'every product shows the same image',
-    sorting: 'sorting leaves the order unchanged',
-    'last-name': 'the last-name field does not keep what is typed',
     'remove:backpack': REMOVE_DOES_NOTHING,
     'remove:bikeLight': REMOVE_DOES_NOTHING,
     'remove:onesie': REMOVE_DOES_NOTHING,

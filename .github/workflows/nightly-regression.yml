@@ -146,9 +146,10 @@ jobs:
           path: downloaded-results
 
       - name: Triage the failures
-        uses: AKogut/ai-flaky-test-triage@3dd258706a3034e690dea5ed23f3131edfff446f # v1.6.0
+        uses: AKogut/ai-flaky-test-triage@fefdcbdbcd88187b9021d701516a0763524b2bd7 # v1.7.0
         with:
           reports: downloaded-results/**/json/results.json
+          test-paths: .
 
   allure-report:
     name: Allure HTML report

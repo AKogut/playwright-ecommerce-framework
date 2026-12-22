@@ -116,14 +116,39 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
-      - name: Upload test-results (failure media only)
-        if: failure()
+      - name: Upload test-results
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-results-${{ github.job }}-${{ matrix.browser }}
           path: test-results/
           retention-days: 30
           if-no-files-found: warn
+
+  sentra:
+    name: Sentra triage
+    needs: [regression]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download test results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: test-results-regression-*
+          path: downloaded-results
+
+      - name: Triage the failures
+        uses: AKogut/ai-flaky-test-triage@3dd258706a3034e690dea5ed23f3131edfff446f # v1.6.0
+        with:
+          reports: downloaded-results/**/json/results.json
 
   allure-report:
     name: Allure HTML report

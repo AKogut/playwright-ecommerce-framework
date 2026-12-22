@@ -257,6 +257,7 @@ npm run report:allure:open
 | `playwright-report-<job>-<browser>` | HTML report per shard                                           |
 | `allure-results-<job>-<browser>`    | Raw inputs for local Allure merge                               |
 | `run-json-<job>-<browser>`          | Playwright JSON per job; input for `npm run report:dashboard`   |
+| `triage-report`                     | Who owns each failed or flaky test, when there is one           |
 | `flakemetry-<job>-<browser>`        | Flakemetry OTel batch — the exact payload the platform receives |
 | `site-bundle`                       | Smoke Run: dashboard + merged Allure HTML, as deployed to Pages |
 | `allure-report-bundle`              | Regression Run: merged Allure HTML across the three browsers    |

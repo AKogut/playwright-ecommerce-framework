@@ -184,7 +184,8 @@ During GitHub Actions runs:
 - The Flakemetry batch (`flakemetry-<job>-<browser>`) is uploaded on every run, and the Smoke Run also uploads per-job Playwright JSON (`run-json-<job>-<browser>`).
 - The Smoke Run publishes the combined dashboard and merged Allure HTML as `site-bundle`; the nightly Regression Run produces a merged `allure-report-bundle`.
 - The nightly Regression Run posts one message about all three browsers to Discord when the repository secret `FLAKEMETRY_DISCORD_WEBHOOK` is set.
-- On failing jobs, `test-results-<job>-<browser>` includes screenshots, videos, traces.
+- `test-results-<job>-<browser>` holds the Playwright JSON and, for failed tests, screenshots, videos and traces.
+- [Sentra](https://github.com/AKogut/ai-flaky-test-triage) says for each failed or flaky test who owns the fix, in one pull request comment or in the run summary; its report is `triage-report`. See [Failure triage](docs/ci-pipeline.md#failure-triage).
 
 After merge to `main`, the Smoke Run workflow deploys the dashboard and Allure report to GitHub Pages (`deploy-pages`). See [CI pipeline diagram](docs/ci-pipeline.md) for the full flow.
 

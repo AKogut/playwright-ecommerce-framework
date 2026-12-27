@@ -77,17 +77,17 @@
     "@faker-js/faker": "^10.4.0",
     "@flakemetry/cli": "^1.5.0",
     "@flakemetry/playwright-reporter": "^1.2.4",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "allure": "^3.34.1",
     "allure-playwright": "^3.16.0",
     "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
-    "eslint-plugin-playwright": "^2.12.2",
+    "eslint-plugin-playwright": "^2.12.3",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   }
 }

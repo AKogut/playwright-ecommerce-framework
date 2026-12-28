@@ -11,6 +11,11 @@ updates:
       flakemetry:
         patterns:
           - '@flakemetry/*'
+      playwright:
+        patterns:
+          - '@playwright/*'
+          - playwright
+          - playwright-core
       npm-minor-and-patch:
         update-types:
           - minor

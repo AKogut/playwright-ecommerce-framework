@@ -125,10 +125,10 @@ Dependabot stops rebasing a pull request once someone else has pushed to it, so 
 
 [Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly:
 
-- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`), and the Flakemetry packages, the reporter and the CLI, arrive in a group of their own (`flakemetry`). Major versions are not proposed; they are taken on deliberately.
+- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`), and the Flakemetry packages, the reporter and the CLI, arrive in a group of their own (`flakemetry`). So does Playwright (`playwright`). Major versions are not proposed; they are taken on deliberately.
 - **GitHub Actions** — every action is pinned to a full commit SHA with its version in a comment, and Dependabot bumps both together. Updates to `actions/*` arrive as one grouped pull request (`ci(deps)`), and the two Flakemetry actions arrive in a group of their own (`flakemetry-actions`).
 
-Playwright updates come through the npm group and need no workflow edit, because the container image is resolved from the lockfile. Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.
+A Playwright update needs no workflow edit, because the container image is resolved from the lockfile. It arrives apart from the other npm updates because a new browser can render the login page differently and turn the required `visual (chromium)` check red. Only that pull request then waits for [a new baseline](#updating-the-linux-visual-baseline). Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.
 
 Nothing merges a Dependabot pull request on its own. Each one waits, with its required checks, until the owner merges it or tells the portfolio's maintenance agent to. A SHA bump of the Flakemetry actions carries no version and reads as a major, which is why they have their own group: they do not make the `actions/*` updates read as a major too. The npm packages of Flakemetry got their own group while they were below 1.0, where a minor version may break and reads as a major. They keep it so that the reporter and the CLI move together.
 

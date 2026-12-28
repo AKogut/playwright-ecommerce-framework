@@ -1,0 +1,153 @@
+name: Update Visual Baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to refresh. A pull request branch gets a commit, main gets a new branch
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-visual-baseline-${{ inputs.branch }}
+  cancel-in-progress: false
+
+jobs:
+  playwright-image:
+    name: Resolve Playwright image
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      image: ${{ steps.resolve.outputs.image }}
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/${{ inputs.branch }}
+          persist-credentials: false
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+
+      - name: Read the commit and the @playwright/test version
+        id: resolve
+        run: |
+          version=$(jq -er '.packages["node_modules/@playwright/test"].version' package-lock.json)
+          echo "image=mcr.microsoft.com/playwright:v${version}-noble" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  render:
+    name: Render the Linux baseline
+    needs: playwright-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: ${{ needs.playwright-image.outputs.image }}
+      options: --security-opt seccomp=unconfined
+    env:
+      HOME: /root
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      BASE_URL: https://www.saucedemo.com/
+      STANDARD_USER_USERNAME: standard_user
+      STANDARD_USER_PASSWORD: secret_sauce
+      LOCKED_USER_USERNAME: locked_out_user
+      LOCKED_USER_PASSWORD: secret_sauce
+      PROBLEM_USER_USERNAME: problem_user
+      PROBLEM_USER_PASSWORD: secret_sauce
+      PERFORMANCE_USER_USERNAME: performance_glitch_user
+      PERFORMANCE_USER_PASSWORD: secret_sauce
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.playwright-image.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update the baseline
+        run: npm run test:visual:update
+
+      - name: Compare the page with the new baseline
+        run: npm run test:visual -- --repeat-each=5 --retries=0
+
+      - name: Upload the baseline
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-baseline-linux
+          path: tests/visual/**/*-linux.png
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload test-results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-visual-baseline
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
+  commit:
+    name: Commit the baseline
+    needs: [playwright-image, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.playwright-image.outputs.sha }}
+
+      - name: Download the baseline
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: visual-baseline-linux
+          path: tests/visual
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ inputs.branch }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          NEW_BRANCH: test/visual-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          TITLE: 'test: refresh the Linux visual baseline'
+        run: |
+          set -euo pipefail
+          git add -- 'tests/visual/*-linux.png'
+          if git diff --cached --quiet; then
+            echo "The Linux baseline of \`$BRANCH\` already matches the page. Nothing to commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          files="$(git diff --cached --name-only | sed 's/^/- /')"
+
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git commit --quiet --message "$TITLE"
+
+          repo_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          if [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
+            target="$NEW_BRANCH"
+            title="$(jq -rn --arg value "$TITLE" '$value | @uri')"
+            next="[Open the pull request]($repo_url/compare/$DEFAULT_BRANCH...$target?quick_pull=1&title=$title) and compare the images there."
+          else
+            target="$BRANCH"
+            next="Compare the images in [the commit]($repo_url/commit/$(git rev-parse HEAD)), then select **Approve workflows to run** on the pull request: checks do not start on their own after a push from a workflow."
+          fi
+          git push origin "HEAD:refs/heads/$target"
+
+          {
+            echo "### Linux baseline pushed to \`$target\`"
+            echo
+            echo "$files"
+            echo
+            echo "$next"
+          } >> "$GITHUB_STEP_SUMMARY"

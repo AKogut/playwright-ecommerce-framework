@@ -183,11 +183,11 @@ npm run test:smoke:chromium   # smoke test one project
 
 **Symptom:** `toHaveScreenshot` reports different pixels, or that a snapshot does not exist.
 
-| Step         | Action                                                                                                                                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Diagnose** | Open the expected, actual and diff images in `test-results-visual-chromium` or the HTML report                                                                                                                               |
-| **Fix**      | If the page is broken, it is a finding, not a baseline to refresh                                                                                                                                                            |
-| **Fix**      | If the change is intended, refresh both baselines: `npm run test:visual:update` on macOS writes the `darwin` one, and `login-page-actual.png` from the failed CI run, committed as the `linux` one, is what CI compares with |
+| Step         | Action                                                                                                                                                                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Diagnose** | Open the expected, actual and diff images in `test-results-visual-chromium` or the HTML report                                                                                                                                                       |
+| **Fix**      | If the page is broken, it is a finding, not a baseline to refresh                                                                                                                                                                                    |
+| **Fix**      | If the change is intended, refresh both baselines: `npm run test:visual:update` on macOS writes the `darwin` one, and the [Update Visual Baseline](ci-pipeline.md#updating-the-linux-visual-baseline) workflow the `linux` one that CI compares with |
 
 **Prevention:** No pixel may differ, so read a red check after a Playwright upgrade as a rendering change first. There is no baseline for Windows: the first run there writes one and fails.
 

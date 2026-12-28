@@ -19,7 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   flaky test who owns the fix and whether a rerun would hide it, in one pull request
   comment or in the summary of the run, with the error, the attempts and the steps of
   the test. The same failure in several browsers is one row. An
-  interactive HTML report opens from the summary of the run. It works without a key.
+  interactive HTML report opens from the comment and the summary of the run. It works without a key.
   With the repository secret `ANTHROPIC_API_KEY` and the label `triage: live` on a pull
   request a model answers.
   `test-results-<job>-<browser>` is now uploaded from green jobs too. A new push to a

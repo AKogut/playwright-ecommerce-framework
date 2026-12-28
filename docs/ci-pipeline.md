@@ -99,6 +99,27 @@ Because the daily run deploys too, both trends gain one point per day even when 
 
 [Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 43 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts`, the 5 accessibility checks in `tests/smoke/shopping-flow-accessibility.spec.ts`, the 3 product detail checks in `tests/smoke/product-details.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and `test-results-*`; the `allure-report` job merges the results into an `allure-report-bundle` artifact. The `sentra` job triages the failures the same way as in the Smoke Run and writes them to the summary of the run. The `discord` job reads the three `flakemetry-*` batches with `flakemetry discord` and posts one message: a line per browser, the failed tests grouped by error, the flaky ones, and links to the run and the history. A browser that left no results counts as a failure there. It needs a webhook URL in the repository secret `FLAKEMETRY_DISCORD_WEBHOOK`; without it nothing is posted and the job still passes. When a scheduled run fails, the `triage` job probes SauceDemo and comments on the open "Nightly regression failed" issue, or opens one, with the likely cause: the site, if it does not answer 200, otherwise the suite. Nothing is deployed to GitHub Pages.
 
+## Updating the Linux visual baseline
+
+`visual (chromium)` is a required check and no pixel may differ, so an intended change of the login page, or a Playwright upgrade that renders it differently, blocks merging until the Linux baseline is refreshed. [Update Visual Baseline](../.github/workflows/update-visual-baseline.yml) does that. Look at the diff images of the failed check first: a broken page is a finding, and this workflow would accept it as the new baseline.
+
+Start it from the Actions tab with the branch to refresh, or from a terminal:
+
+```bash
+gh workflow run update-visual-baseline.yml -f branch=<branch>
+```
+
+1. `playwright-image` resolves the container image from the lockfile of that branch, so a Playwright upgrade is rendered by the new version.
+2. `render` runs `npm run test:visual:update` in that image and then compares the page with the new baseline five times. An unstable page fails here and nothing is committed.
+3. `commit` pushes the image in the name of whoever started the run. It is the only job that can write to the repository, and it runs no code from the branch. When the baseline already matches, it commits nothing.
+
+What to do next depends on the branch, and the summary of the run says it with a link:
+
+- **A pull request branch** gets the commit itself. GitHub holds the checks of a commit pushed by a workflow, so select **Approve workflows to run** on the pull request.
+- **`main`** gets a new branch, `test/visual-baseline-<run>`, and a link that opens the pull request. Actions may not open pull requests in this repository, and one opened by a person starts its checks at once.
+
+Dependabot stops rebasing a pull request once someone else has pushed to it, so refresh the baseline there last. The macOS baseline is not covered: `npm run test:visual:update` on a Mac writes that one.
+
 ## Dependency updates
 
 [Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly:
@@ -117,4 +138,4 @@ Nothing merges a Dependabot pull request on its own. Each one waits, with its re
 - [Troubleshooting appendix](troubleshooting.md)
 - [Flakemetry integration guide](flakemetry-guide.md)
 - [Live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
-- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/dependabot.yml`
+- Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/workflows/update-visual-baseline.yml`, `.github/dependabot.yml`

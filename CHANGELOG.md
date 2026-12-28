@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Linux visual baseline on demand: the manual workflow Update Visual Baseline renders the
+  login page in the image that CI uses, checks the result five times and commits it. A
+  pull request branch gets the commit itself, `main` gets a new branch and a link that
+  opens the pull request.
 - Failure triage: the `sentra` job of the Smoke Run and of the Regression Run reads the
   Playwright JSON of every test job with
   [Sentra](https://github.com/AKogut/ai-flaky-test-triage) and says for each failed or

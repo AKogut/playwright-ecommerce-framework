@@ -9,7 +9,8 @@ Reference for where framework responsibilities live and where new code should be
 |-- .github/workflows/
 |   |-- code-quality.yml
 |   |-- nightly-regression.yml
-|   `-- pr-review-smoke.yml
+|   |-- pr-review-smoke.yml
+|   `-- update-visual-baseline.yml
 |-- docs/
 |   |-- README.md            # documentation hub
 |   |-- quality-overview.md  # one-pager for reviewers

@@ -253,6 +253,7 @@ Implementation reference: [Architecture](architecture.md).
 | Critical suite  | `pr-review-smoke.yml` → `critical` | PR blocked                             |
 | Smoke matrix    | same → `smoke` × 3 browsers        | PR blocked                             |
 | API matrix      | same → `api` × 3 browsers          | PR blocked                             |
+| Visual check    | same → `visual`                    | PR blocked                             |
 | Regression      | `nightly-regression.yml`           | Signal for drift; investigate next day |
 | Live report     | `deploy-pages` on `main`           | Portfolio / stakeholder visibility     |
 

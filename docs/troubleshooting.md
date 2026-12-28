@@ -251,18 +251,19 @@ npm run report:allure:open
 
 **Path:** GitHub → Actions → select workflow run → **Artifacts** at bottom.
 
-| Artifact                            | When to use                                                     |
-| ----------------------------------- | --------------------------------------------------------------- |
-| `test-results-<job>-<browser>`      | **First choice** — trace, screenshot, video on failure          |
-| `playwright-report-<job>-<browser>` | HTML report per shard                                           |
-| `allure-results-<job>-<browser>`    | Raw inputs for local Allure merge                               |
-| `run-json-<job>-<browser>`          | Playwright JSON per job; input for `npm run report:dashboard`   |
-| `triage-report`                     | Who owns each failed or flaky test, when there is one           |
-| `flakemetry-<job>-<browser>`        | Flakemetry OTel batch — the exact payload the platform receives |
-| `site-bundle`                       | Smoke Run: dashboard + merged Allure HTML, as deployed to Pages |
-| `allure-report-bundle`              | Regression Run: merged Allure HTML across the three browsers    |
+| Artifact                            | When to use                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `test-results-<job>-<browser>`      | **First choice** — trace, screenshot, video on failure                                              |
+| `playwright-report-<job>-<browser>` | HTML report per shard                                                                               |
+| `allure-results-<job>-<browser>`    | Raw inputs for local Allure merge                                                                   |
+| `run-json-<job>-<browser>`          | Playwright JSON per job; input for `npm run report:dashboard`                                       |
+| `triage-report`                     | Who owns each failed or flaky test, when there is one                                               |
+| `flakemetry-<job>-<browser>`        | Flakemetry OTel batch — the exact payload the platform receives                                     |
+| `site-bundle`                       | Smoke Run: dashboard, Flakemetry report and merged Allure HTML, as deployed to Pages                |
+| `allure-report-bundle`              | Regression Run: merged Allure HTML across the three browsers                                        |
+| `flakemetry-report`                 | Regression Run: every failed or flaky test of the three browsers, with its tries and earlier nights |
 
-**Live (main):** [test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
+**Live (main):** [test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Flakemetry report](https://akogut.github.io/playwright-ecommerce-framework/flakemetry/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
 
 Pipeline reference: [CI pipeline](ci-pipeline.md).
 

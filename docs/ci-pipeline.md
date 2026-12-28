@@ -44,11 +44,11 @@ flowchart TD
 
     ART --> SENTRA[sentra: who owns each failure, in a PR comment or the run summary]
 
-    ART --> REPORT[report: dashboard + Allure with carried-over history]
+    ART --> REPORT[report: dashboard + Flakemetry + Allure with history]
     REPORT --> BUNDLE[site-bundle artifact]
     REPORT --> PAGES{push to main or daily schedule?}
     PAGES -->|yes| DEPLOY[deploy-pages]
-    DEPLOY --> LIVE["GitHub Pages: dashboard at /, Allure at /allure/"]
+    DEPLOY --> LIVE["GitHub Pages: dashboard at /, Flakemetry at /flakemetry/, Allure at /allure/"]
 ```
 
 ### Steps inside each test job
@@ -69,7 +69,7 @@ flowchart TD
 | `visual`                                      | `@visual`   | Chromium                  | Same; on failure the expected, actual and diff images are in `test-results-*`              |
 | `flakemetry` (Flakemetry insight)             | —           | —                         | Sticky PR comment and `flakemetry/gate` status; skipped until secrets set                  |
 | `sentra` (Sentra triage)                      | —           | —                         | One PR comment on failed and flaky tests, `triage-report`; never fails the run             |
-| `report` (Build report site)                  | —           | —                         | Dashboard (`index.html`, `badge.json`, `trend.json`) + Allure → `site-bundle`              |
+| `report` (Build report site)                  | —           | —                         | Dashboard (`index.html`, `badge.json`, `trend.json`) + Flakemetry + Allure → `site-bundle` |
 | `deploy-pages` (Deploy to GitHub Pages)       | —           | —                         | Deploys the Pages artifact that `report` packed, on a push to `main` or the daily schedule |
 
 The `flakemetry` job uses the Flakemetry PR-comment and gate actions pinned to a full commit SHA rather than a branch, because they run with the Flakemetry token and write access to pull requests and statuses. Moving to a newer version of those actions means changing the SHA.
@@ -90,16 +90,17 @@ The action is pinned to the commit of a release, like every other action here, a
 
 ### Report site and history
 
-The `report` job downloads every `run-json-*` and `allure-results-*` artifact and builds one site:
+The `report` job downloads every `run-json-*`, `test-results-*` and `allure-results-*` artifact and builds one site:
 
 - **Dashboard** at the site root — `scripts/build-dashboard.mjs` aggregates the per-job reports into `index.html`, `badge.json` (the README badge), and `trend.json`. The previous deploy's `trend.json` is fetched first so the pass-rate trend accumulates.
+- **Flakemetry report** under `/flakemetry/` — [scripts/flakemetry-report.sh](../scripts/flakemetry-report.sh) runs `flakemetry report` on the batch of every suite and browser, next to its screenshots, videos and traces. The history of a test comes from the `flakemetry-*` artifacts of the last 8 runs on `main`. A problem with this report never holds up the site.
 - **Allure report** under `/allure/` — Allure 3 keeps run history in a JSONL file set by `historyPath` in [allurerc.mjs](../allurerc.mjs). The job fetches the previous deploy's `/allure/history.jsonl`, generates the report with `ALLURE_HISTORY_PATH` pointing at it (Allure appends the current run, capped at 30), and publishes the updated file with the report, so the trend charts advance on every deploy. On the first deploy there is no history yet, which is expected.
 
 Because the daily run deploys too, both trends gain one point per day even when nothing is merged, so the published site always reflects the current health of `main`.
 
 ## Nightly regression
 
-[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 43 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts`, the 5 accessibility checks in `tests/smoke/shopping-flow-accessibility.spec.ts`, the 3 product detail checks in `tests/smoke/product-details.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and `test-results-*`; the `allure-report` job merges the results into an `allure-report-bundle` artifact. The `sentra` job triages the failures the same way as in the Smoke Run and writes them to the summary of the run. The `discord` job reads the three `flakemetry-*` batches with `flakemetry discord` and posts one message: a line per browser, the failed tests grouped by error, the flaky ones, and links to the run and the history. A browser that left no results counts as a failure there. It needs a webhook URL in the repository secret `FLAKEMETRY_DISCORD_WEBHOOK`; without it nothing is posted and the job still passes. When a scheduled run fails, the `triage` job probes SauceDemo and comments on the open "Nightly regression failed" issue, or opens one, with the likely cause: the site, if it does not answer 200, otherwise the suite. Nothing is deployed to GitHub Pages.
+[Regression Run](../.github/workflows/nightly-regression.yml) runs on a schedule (`0 1 * * *`) and `workflow_dispatch`. Its `playwright-image` job resolves the container image the same way, and the `regression` job runs `@regression` on Chromium, Firefox, and WebKit. The tag covers 43 tests per browser: 12 UI scenarios in `tests/regression`, the 18 persona defect checks in `tests/smoke/persona-defects.spec.ts`, the 5 accessibility checks in `tests/smoke/shopping-flow-accessibility.spec.ts`, the 3 product detail checks in `tests/smoke/product-details.spec.ts` and 5 network-interception specs in `tests/api`. Each browser writes a run summary and uploads `flakemetry-*`, `allure-results-*`, `playwright-report-*`, and `test-results-*`; the `allure-report` job merges the results into an `allure-report-bundle` artifact, and the `flakemetry-report` job writes one interactive report of the three browsers, with the history of the last 14 nights, into the artifact `flakemetry-report`. The `sentra` job triages the failures the same way as in the Smoke Run and writes them to the summary of the run. The `discord` job reads the three `flakemetry-*` batches with `flakemetry discord` and posts one message: a line per browser, the failed tests grouped by error, the flaky ones, and links to the run and the history. A browser that left no results counts as a failure there. It needs a webhook URL in the repository secret `FLAKEMETRY_DISCORD_WEBHOOK`; without it nothing is posted and the job still passes. When a scheduled run fails, the `triage` job probes SauceDemo and comments on the open "Nightly regression failed" issue, or opens one, with the likely cause: the site, if it does not answer 200, otherwise the suite. Nothing is deployed to GitHub Pages.
 
 ## Updating the Linux visual baseline
 
@@ -139,5 +140,5 @@ Nothing merges a Dependabot pull request on its own. Each one waits, with its re
 - [Architecture diagram and runtime flow](architecture.md)
 - [Troubleshooting appendix](troubleshooting.md)
 - [Flakemetry integration guide](flakemetry-guide.md)
-- [Live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
+- [Live test-health dashboard](https://akogut.github.io/playwright-ecommerce-framework/) · [Flakemetry report](https://akogut.github.io/playwright-ecommerce-framework/flakemetry/) · [Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)
 - Workflow sources: `.github/workflows/pr-review-smoke.yml`, `.github/workflows/nightly-regression.yml`, `.github/workflows/code-quality.yml`, `.github/workflows/update-visual-baseline.yml`, `.github/dependabot.yml`

@@ -125,7 +125,7 @@ Dependabot stops rebasing a pull request once someone else has pushed to it, so 
 
 [Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly:
 
-- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`), and the Flakemetry packages, the reporter and the CLI, arrive in a group of their own (`flakemetry`). So does Playwright (`playwright`). Major versions are not proposed; they are taken on deliberately.
+- **npm** — minor and patch updates arrive as one grouped pull request (`build(deps)` / `build(deps-dev)`), and the Flakemetry packages, the reporter and the CLI, arrive in a group of their own (`flakemetry`). So does Playwright (`playwright`). Dependabot puts a package in the group whose pattern describes it most closely, and it counts a group without patterns as a close match, so `npm-minor-and-patch` has the pattern `*`. Major versions are not proposed; they are taken on deliberately.
 - **GitHub Actions** — every action is pinned to a full commit SHA with its version in a comment, and Dependabot bumps both together. Updates to `actions/*` arrive as one grouped pull request (`ci(deps)`), and the two Flakemetry actions arrive in a group of their own (`flakemetry-actions`).
 
 A Playwright update needs no workflow edit, because the container image is resolved from the lockfile. It arrives apart from the other npm updates because a new browser can render the login page differently and turn the required `visual (chromium)` check red. Only that pull request then waits for [a new baseline](#updating-the-linux-visual-baseline). Dependabot alerts are enabled for the repository, so a known vulnerability is flagged even before the weekly run.

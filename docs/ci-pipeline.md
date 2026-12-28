@@ -76,12 +76,13 @@ The `flakemetry` job uses the Flakemetry PR-comment and gate actions pinned to a
 
 ### Failure triage
 
-The `sentra` job hands every `test-results-*` artifact of the run to [Sentra](https://github.com/AKogut/ai-flaky-test-triage), an action that says for each failed or flaky test who owns the fix (the application, the test or the environment) and whether a rerun would hide it. It keeps one comment on the pull request, with the error of each failure, the number of attempts that failed and the steps of the test. When nothing failed there is no comment, and the summary of the run says so.
+The `sentra` job hands every `test-results-*` artifact of the run to [Sentra](https://github.com/AKogut/ai-flaky-test-triage), an action that says for each failed or flaky test who owns the fix (the application, the test or the environment) and whether a rerun would hide it. It keeps one comment on the pull request, with the error of each failure, the number of attempts that failed and the steps of the test. A test that fails the same way in several browsers is one row that names them. When nothing failed there is no comment, and the summary of the run says so.
 
 - **History** comes from runs on `main`, a push or the daily schedule, and is kept in the Actions cache. The Smoke Run and the Regression Run each have their own.
 - **Without a key** a small set of rules answers, nothing leaves the runner and nothing is paid. Read those verdicts as a hint.
 - **With a key** a model answers. Add the secret `ANTHROPIC_API_KEY` and put the label `triage: live` on the pull request, and the next push to it is triaged by the model. Runs on `main` never use the key.
-- **The application is not in this repository**, which `test-paths: .` tells the action: a change to a selector is a change to the tests. It also means that nothing in the diff explains a defect of SauceDemo, and its first failing run may be called `intermittent`. When every attempt failed, read it as a defect.
+- **The application is not in this repository**, which `test-paths: .` tells the action: a change to a selector is a change to the tests. It also means that nothing in the diff explains a defect of SauceDemo. The model knows that: a test that passed before and fails in every attempt is a regression to it, on the first failing run already. The rules that answer without a key may still call that run `intermittent`, so when every attempt failed, read it as a defect.
+- **A new push to a pull request ends the Smoke Run of the push before it**, so the comment is always about the newest commit. Runs on `main` and runs started by a review always finish.
 - **It cannot turn a run red.** The job is not a required check, and an error in it is ignored.
 
 The action is pinned to the commit of a release, like every other action here, and Dependabot proposes the next one.

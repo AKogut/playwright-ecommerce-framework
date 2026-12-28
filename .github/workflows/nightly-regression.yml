@@ -146,7 +146,7 @@ jobs:
           path: downloaded-results
 
       - name: Triage the failures
-        uses: AKogut/ai-flaky-test-triage@fefdcbdbcd88187b9021d701516a0763524b2bd7 # v1.7.0
+        uses: AKogut/ai-flaky-test-triage@5b4cf3df8cde4a00b137dce1e38aae0c07c09989 # v1.8.0
         with:
           reports: downloaded-results/**/json/results.json
           test-paths: .

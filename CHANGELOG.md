@@ -18,9 +18,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   [Sentra](https://github.com/AKogut/ai-flaky-test-triage) and says for each failed or
   flaky test who owns the fix and whether a rerun would hide it, in one pull request
   comment or in the summary of the run, with the error, the attempts and the steps of
-  the test. It works without a key. With the repository secret `ANTHROPIC_API_KEY` and
-  the label `triage: live` on a pull request a model answers.
-  `test-results-<job>-<browser>` is now uploaded from green jobs too.
+  the test. The same failure in several browsers is one row. It works without a key.
+  With the repository secret `ANTHROPIC_API_KEY` and the label `triage: live` on a pull
+  request a model answers.
+  `test-results-<job>-<browser>` is now uploaded from green jobs too. A new push to a
+  pull request now ends the Smoke Run of the push before it.
 - Nightly report in Discord: the `discord` job of the Regression Run posts one message
   about the three browsers with `flakemetry discord`, from the batches the reporter
   already writes. It needs the repository secret `FLAKEMETRY_DISCORD_WEBHOOK`, and posts

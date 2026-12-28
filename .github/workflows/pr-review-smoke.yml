@@ -553,10 +553,11 @@ jobs:
           path: downloaded-results
 
       - name: Triage the failures
-        uses: AKogut/ai-flaky-test-triage@5b4cf3df8cde4a00b137dce1e38aae0c07c09989 # v1.8.0
+        uses: AKogut/ai-flaky-test-triage@db9a79fe3a2df7b358e33cebe56bafbe33131d4b # v1.9.1
         with:
           reports: downloaded-results/**/json/results.json
           test-paths: .
+          html-report: true
           anthropic-api-key: >-
             ${{ contains(github.event.pull_request.labels.*.name, 'triage: live') && secrets.ANTHROPIC_API_KEY || '' }}
 

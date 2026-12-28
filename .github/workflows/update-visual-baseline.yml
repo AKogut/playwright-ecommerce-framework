@@ -1,8 +1,6 @@
 name: Update Visual Baseline
 
 on:
-  push:
-    branches: [ci/update-visual-baseline]
   workflow_dispatch:
     inputs:
       branch:
@@ -15,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: update-visual-baseline-${{ inputs.branch || github.ref_name }}
+  group: update-visual-baseline-${{ inputs.branch }}
   cancel-in-progress: false
 
 jobs:
@@ -29,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/heads/${{ inputs.branch || github.ref_name }}
+          ref: refs/heads/${{ inputs.branch }}
           persist-credentials: false
           sparse-checkout: package-lock.json
           sparse-checkout-cone-mode: false
@@ -118,7 +116,7 @@ jobs:
 
       - name: Commit and push
         env:
-          BRANCH: ${{ inputs.branch || github.ref_name }}
+          BRANCH: ${{ inputs.branch }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           NEW_BRANCH: test/visual-baseline-${{ github.run_id }}-${{ github.run_attempt }}
           TITLE: 'test: refresh the Linux visual baseline'

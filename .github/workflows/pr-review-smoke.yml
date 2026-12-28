@@ -601,7 +601,25 @@ jobs:
           path: downloaded-json
           merge-multiple: false
 
-      - name: Build combined site (dashboard + Allure)
+      - name: Add the Flakemetry report
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PAST_RUNS: 8
+        run: >-
+          scripts/flakemetry-report.sh pr-review-smoke.yml site/flakemetry
+          "SauceDemo smoke run"
+          "Critical, Chromium=critical-chromium"
+          "Smoke, Chromium=smoke-chromium"
+          "Smoke, Firefox=smoke-firefox"
+          "Smoke, WebKit=smoke-webkit"
+          "API, Chromium=api-chromium"
+          "API, Firefox=api-firefox"
+          "API, WebKit=api-webkit"
+          "Visual, Chromium=visual-chromium"
+
+      - name: Build combined site (dashboard + Flakemetry + Allure)
         id: build
         run: |
           set -euo pipefail
@@ -609,9 +627,12 @@ jobs:
 
           # Living dashboard at the site root; seed its trend from the last deploy
           # so the sparkline and recent-runs table carry forward (fail-open on 404).
+          flakemetry_href=''
+          if [ -f site/flakemetry/index.html ]; then flakemetry_href=./flakemetry/; fi
           curl -fsSL "$PAGES_BASE/trend.json" -o prev-trend.json || echo "[]" > prev-trend.json
           DASHBOARD_INPUT_DIR=downloaded-json DASHBOARD_OUT_DIR=site \
             DASHBOARD_PREV_TREND=prev-trend.json ALLURE_HREF=./allure/ \
+            FLAKEMETRY_HREF="$flakemetry_href" \
             node scripts/build-dashboard.mjs
 
           # Allure report under /allure, with history carried over for trend graphs.

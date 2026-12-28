@@ -168,9 +168,9 @@ npm run format
 
 Every run's history is public on [Flakemetry](https://akogut.github.io/flakemetry/demo/playwright/suite-health.html): pass rate, durations and the slowest tests, each leading to its trace, rebuilt nightly from the artifacts below.
 
-**Live test-health dashboard (latest `main` run):** [https://akogut.github.io/playwright-ecommerce-framework/](https://akogut.github.io/playwright-ecommerce-framework/) — a self-contained page rebuilt on every merge and once a day, showing suite × browser status, pass-rate trend, and the slowest tests. The full **[Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)** (with history/trends) lives under `/allure/`.
+**Live test-health dashboard (latest `main` run):** [https://akogut.github.io/playwright-ecommerce-framework/](https://akogut.github.io/playwright-ecommerce-framework/) — a self-contained page rebuilt on every merge and once a day, showing suite × browser status, pass-rate trend, and the slowest tests. The **[Flakemetry report](https://akogut.github.io/playwright-ecommerce-framework/flakemetry/)** under `/flakemetry/` has every try of a failed or flaky test with its own error, steps, screenshots and trace, and how the test did in earlier runs. The full **[Allure report](https://akogut.github.io/playwright-ecommerce-framework/allure/)** (with history/trends) lives under `/allure/`.
 
-If Pages is unavailable or you need a specific workflow run, open the [Smoke Run](https://github.com/AKogut/playwright-ecommerce-framework/actions/workflows/pr-review-smoke.yml) workflow, select the run, and download the **`site-bundle`** artifact (dashboard + merged Allure HTML). Extract and open `index.html` locally.
+If Pages is unavailable or you need a specific workflow run, open the [Smoke Run](https://github.com/AKogut/playwright-ecommerce-framework/actions/workflows/pr-review-smoke.yml) workflow, select the run, and download the **`site-bundle`** artifact (dashboard, Flakemetry report and merged Allure HTML). Extract and open `index.html` locally.
 
 ```bash
 npm run report
@@ -182,12 +182,12 @@ During GitHub Actions runs:
 - Playwright HTML report artifacts are uploaded as `playwright-report-<job>-<browser>`.
 - Raw Allure results are uploaded as `allure-results-<job>-<browser>`.
 - The Flakemetry batch (`flakemetry-<job>-<browser>`) is uploaded on every run, and the Smoke Run also uploads per-job Playwright JSON (`run-json-<job>-<browser>`).
-- The Smoke Run publishes the combined dashboard and merged Allure HTML as `site-bundle`; the nightly Regression Run produces a merged `allure-report-bundle`.
+- The Smoke Run publishes the combined dashboard, the Flakemetry report and merged Allure HTML as `site-bundle`; the nightly Regression Run produces a merged `allure-report-bundle` and a `flakemetry-report` of the three browsers.
 - The nightly Regression Run posts one message about all three browsers to Discord when the repository secret `FLAKEMETRY_DISCORD_WEBHOOK` is set.
 - `test-results-<job>-<browser>` holds the Playwright JSON and, for failed tests, screenshots, videos and traces.
 - [Sentra](https://github.com/AKogut/ai-flaky-test-triage) says for each failed or flaky test who owns the fix, in one pull request comment or in the run summary; its report is `triage-report`, and both link to an interactive one. See [Failure triage](docs/ci-pipeline.md#failure-triage).
 
-After merge to `main`, the Smoke Run workflow deploys the dashboard and Allure report to GitHub Pages (`deploy-pages`). See [CI pipeline diagram](docs/ci-pipeline.md) for the full flow.
+After merge to `main`, the Smoke Run workflow deploys the dashboard, the Flakemetry report and the Allure report to GitHub Pages (`deploy-pages`). See [CI pipeline diagram](docs/ci-pipeline.md) for the full flow.
 
 ## Environment variables
 

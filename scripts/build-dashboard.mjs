@@ -11,6 +11,7 @@
 //   DASHBOARD_OUT_DIR     output dir                                (default: dashboard)
 //   DASHBOARD_PREV_TREND  previous trend.json to extend             (optional)
 //   ALLURE_HREF           link to the Allure report                 (default: ./allure/)
+//   FLAKEMETRY_HREF       link to the Flakemetry report             (default: no link)
 //   GITHUB_* / COMMIT_SHA are read for run metadata when present
 
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -21,6 +22,7 @@ const INPUT_DIR = process.env.DASHBOARD_INPUT_DIR ?? 'downloaded';
 const OUT_DIR = process.env.DASHBOARD_OUT_DIR ?? 'dashboard';
 const PREV_TREND = process.env.DASHBOARD_PREV_TREND ?? '';
 const ALLURE_HREF = process.env.ALLURE_HREF ?? './allure/';
+const FLAKEMETRY_HREF = process.env.FLAKEMETRY_HREF ?? '';
 const TREND_MAX = 30;
 const BUILT_AT = process.env.DASHBOARD_BUILT_AT ?? new Date().toISOString();
 
@@ -289,9 +291,10 @@ const render = (data, trend) => {
     <h2>Dive deeper</h2>
     <div class="links">
       <a href="${esc(ALLURE_HREF)}">📊 Allure report</a>
+      ${FLAKEMETRY_HREF ? `<a href="${esc(FLAKEMETRY_HREF)}">🔎 Flakemetry report</a>` : ''}
       <a href="${esc(runUrl)}">⚙️ CI run</a>
       <a href="https://github.com/${esc(repo)}">📦 Repository</a>
-      <a href="https://github.com/AKogut/flakemetry">🔬 Flakemetry</a>
+      <a href="https://github.com/AKogut/flakemetry">🔬 About Flakemetry</a>
     </div>
   </section>
 

@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Flakemetry HTML report: `scripts/flakemetry-report.sh` writes one interactive report of
+  every suite and browser of a run with `flakemetry report`. Each try of a failed or
+  flaky test has its own error, steps, screenshots, video and trace, and each test shows
+  how it did in earlier runs on `main`. The Smoke Run publishes it under `/flakemetry/`
+  and links it from the dashboard, and the Regression Run keeps it as
+  `flakemetry-report`.
 - Linux visual baseline on demand: the manual workflow Update Visual Baseline renders the
   login page in the image that CI uses, checks the result five times and commits it. A
   pull request branch gets the commit itself, `main` gets a new branch and a link that

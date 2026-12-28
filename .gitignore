@@ -159,6 +159,8 @@ vite.config.ts.timestamp-*
 /downloaded-json/
 /downloaded-allure/
 /allure-history/
+/flakemetry-input/
+/flakemetry-report/
 
 # macOS
 .DS_Store

@@ -93,6 +93,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- The Dependabot groups `flakemetry` and `playwright` were empty. Dependabot counts a group
+  without patterns as a closer match than `@playwright/*`, so `npm-minor-and-patch` took
+  their packages. It has the pattern `*` now, which any other match beats.
 - The visual check of the login page could not fail. Without `RUN_VISUAL_TESTS` it returned
   before opening the page and counted as passed, and no workflow ran it. The variable is
   gone, the Smoke Run has a `visual` job that compares against a Linux baseline, and the

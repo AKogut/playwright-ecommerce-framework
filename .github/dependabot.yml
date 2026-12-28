@@ -17,6 +17,8 @@ updates:
           - playwright
           - playwright-core
       npm-minor-and-patch:
+        patterns:
+          - '*'
         update-types:
           - minor
           - patch

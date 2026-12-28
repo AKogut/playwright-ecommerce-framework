@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   playwright-image:
     name: Resolve Playwright image
@@ -532,7 +536,7 @@ jobs:
     needs: [critical, smoke, api, visual]
     if: ${{ !cancelled() && github.event_name != 'pull_request_review' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     continue-on-error: true
     permissions:
       contents: read
@@ -549,7 +553,7 @@ jobs:
           path: downloaded-results
 
       - name: Triage the failures
-        uses: AKogut/ai-flaky-test-triage@fefdcbdbcd88187b9021d701516a0763524b2bd7 # v1.7.0
+        uses: AKogut/ai-flaky-test-triage@5b4cf3df8cde4a00b137dce1e38aae0c07c09989 # v1.8.0
         with:
           reports: downloaded-results/**/json/results.json
           test-paths: .

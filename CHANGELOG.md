@@ -84,6 +84,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `@flakemetry/*` packages get a Dependabot group of their own as well. The reporter is
   below 1.0, where a minor update may break and reads as a major, so in the npm group it
   would make every minor and patch update read as a major.
+- Playwright gets a Dependabot group of its own. A new browser can turn the required
+  `visual (chromium)` check red, and in the npm group that held back every other update.
 
 ### Removed
 

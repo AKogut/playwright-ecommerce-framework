@@ -512,7 +512,7 @@ jobs:
       # on any checkout that has not been pointed at an instance yet.
       - name: Flaky summary on the pull request
         if: ${{ env.FLAKEMETRY_ENDPOINT != '' }}
-        uses: AKogut/flakemetry/.github/actions/flakemetry-pr-comment@673be49c6306d3eca060f92853d2d60d39cbc103 # v2026.12.28
+        uses: AKogut/flakemetry/.github/actions/flakemetry-pr-comment@a3bedc3122ee921d8a42ea683235e1b19ba35f70 # v2026.12.29
         with:
           token: ${{ secrets.FLAKEMETRY_TOKEN }}
           endpoint: ${{ secrets.FLAKEMETRY_ENDPOINT }}
@@ -524,7 +524,7 @@ jobs:
       # `fail-on-gate` once you decide which of the two should own the outcome.
       - name: Quality gate verdict
         if: ${{ env.FLAKEMETRY_ENDPOINT != '' }}
-        uses: AKogut/flakemetry/.github/actions/flakemetry-gate@673be49c6306d3eca060f92853d2d60d39cbc103 # v2026.12.28
+        uses: AKogut/flakemetry/.github/actions/flakemetry-gate@a3bedc3122ee921d8a42ea683235e1b19ba35f70 # v2026.12.29
         with:
           token: ${{ secrets.FLAKEMETRY_TOKEN }}
           endpoint: ${{ secrets.FLAKEMETRY_ENDPOINT }}
